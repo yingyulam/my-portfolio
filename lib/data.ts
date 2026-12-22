@@ -1,4 +1,5 @@
 import type { Flow } from "@/components/FlowDiagram"
+import type { Stage } from "@/components/ProgressTracker"
 
 export const personalInfo = {
   name: "Yingyu Lin",
@@ -32,6 +33,8 @@ export type Project = {
   summary: string
   /** Show on the Home page */
   featured?: boolean
+  /** e.g. "In progress". Shown as a badge on the card and detail page; leave out for finished projects */
+  status?: string
 
   // ----- Detail page (all optional; sections without content are hidden) -----
   /** e.g. "Sep 2025 – May 2026" */
@@ -42,9 +45,14 @@ export type Project = {
   /** Extra context about your role, shown under the role */
   roleNote?: string
   tech?: string[]
-  links?: { github?: string; demo?: string }
+  /** demo = finished live app; prototype = early, unfinished version */
+  links?: { github?: string; demo?: string; prototype?: string }
   /** Shown when there are no links, e.g. "Proprietary company code" */
   linksNote?: string
+  /** Free-form sections, shown first on the detail page, in order */
+  sections?: { title: string; paragraphs: string[] }[]
+  /** Development stages. Update each stage's status as you go: "done" | "current" | "upcoming" */
+  progress?: Stage[]
   problem?: string
   approach?: string[]
   /** How it works: sources → hub → output diagram (see components/FlowDiagram.tsx) */
@@ -113,6 +121,44 @@ export const projects: Project[] = [
       "Applying design patterns (MVVM, Builder, Strategy, Observer, Singleton) and good coding practices while designing and building the app.",
       "Getting up to speed on an unfamiliar system owned by another team.",
       "Debugging across team boundaries: tracing duplicate data points to a shared Java extraction step, proposing fixes to the team that owned it, and choosing the more efficient one.",
+    ],
+  },
+  {
+    slug: "pac-hot-lunch-helper",
+    title: "PAC Hot Lunch Helper",
+    category: "Community",
+    status: "In progress",
+    period: "Dec 2026 – Present",
+    links: { prototype: "https://velvety-sawine-ec1e79.netlify.app/#en-0" },
+    summary:
+      "A community software project to streamline hot lunch administration for a school Parent Advisory Council (PAC).",
+    sections: [
+      {
+        title: "How it started",
+        paragraphs: [
+          "After volunteering with the PAC for about a month, I noticed inefficiencies in the manual processes for managing hot lunch orders and student absences. Having experienced these workflows firsthand, I saw an opportunity to simplify them with software and came up with the idea for this application.",
+        ],
+      },
+      {
+        title: "What it aims to do",
+        paragraphs: [
+          "The application aims to help PAC volunteers process uploaded lunch order spreadsheets and match student absence lists against existing orders, making it easier to identify affected orders and handle changes accurately.",
+        ],
+      },
+      {
+        title: "Working with the PAC",
+        paragraphs: [
+          "I am working with PAC members to understand their needs, gather requirements, and develop a solution that fits their actual workflows.",
+        ],
+      },
+    ],
+    progress: [
+      { name: "Requirements Gathering", status: "done" },
+      { name: "Prototyping", status: "current" },
+      { name: "Design", status: "upcoming" },
+      { name: "Development", status: "upcoming" },
+      { name: "Testing", status: "upcoming" },
+      { name: "Deployment", status: "upcoming" },
     ],
   },
   {

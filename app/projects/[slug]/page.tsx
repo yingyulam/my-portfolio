@@ -3,6 +3,8 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import FlowDiagram from '@/components/FlowDiagram'
+import ProgressTracker from '@/components/ProgressTracker'
+import StatusBadge from '@/components/StatusBadge'
 import { projects } from '@/lib/data'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -56,9 +58,16 @@ export default async function ProjectPage({ params }: Props) {
   const next = projects[(index + 1) % projects.length]
 
   const hasStory = Boolean(
-    project.problem || project.approach || project.diagram || project.results || project.outcome || project.learned,
+    project.sections ||
+      project.progress ||
+      project.problem ||
+      project.approach ||
+      project.diagram ||
+      project.results ||
+      project.outcome ||
+      project.learned,
   )
-  const hasLinks = Boolean(project.links?.github || project.links?.demo)
+  const hasLinks = Boolean(project.links?.github || project.links?.demo || project.links?.prototype)
 
   return (
     <article className="mx-auto max-w-6xl px-6 pt-12 md:pt-16">
@@ -68,9 +77,10 @@ export default async function ProjectPage({ params }: Props) {
 
       {/* Header */}
       <header className="mt-10 max-w-4xl">
-        <span className="rise inline-block rounded-full bg-lilac px-3 py-1 font-label text-xs text-plum">
-          {project.category}
-        </span>
+        <div className="rise flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-lilac px-3 py-1 font-label text-xs text-plum">{project.category}</span>
+          {project.status && <StatusBadge status={project.status} />}
+        </div>
         <h1 className="rise mt-5 text-4xl leading-tight md:text-5xl" style={{ animationDelay: '80ms' }}>
           {project.title}
         </h1>
@@ -83,6 +93,11 @@ export default async function ProjectPage({ params }: Props) {
         {/* Facts: first on mobile, right-hand sidebar on large screens */}
         <aside className="lg:order-last">
           <dl className="space-y-7 rounded-2xl border border-line bg-mist p-6 lg:sticky lg:top-8">
+            {project.status && (
+              <Fact label="Status">
+                <StatusBadge status={project.status} />
+              </Fact>
+            )}
             {project.period && (
               <Fact label="When">
                 <span className="whitespace-nowrap">{project.period}</span>
@@ -130,13 +145,28 @@ export default async function ProjectPage({ params }: Props) {
                         Live demo ↗
                       </a>
                     )}
+                    {project.links?.prototype && (
+                      <div>
+                        <a
+                          href={project.links.prototype}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block rounded-full border border-dusty bg-canvas px-4 py-2 text-sm text-plum transition hover:-translate-y-0.5 hover:border-plum"
+                        >
+                          View prototype ↗
+                        </a>
+                        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                          An early prototype, not the finished app.
+                        </p>
+                      </div>
+                    )}
                   </div>
                 ) : (
                   <p className="text-sm text-ink-muted">{project.linksNote}</p>
                 )}
               </Fact>
             )}
-            {!project.period && !project.role && !project.tech && !hasLinks && !project.linksNote && (
+            {!project.status && !project.period && !project.role && !project.tech && !hasLinks && !project.linksNote && (
               <p className="text-sm text-ink-muted">Project details coming soon.</p>
             )}
           </dl>
@@ -148,6 +178,24 @@ export default async function ProjectPage({ params }: Props) {
             <div className="rounded-2xl border border-dashed border-lavender bg-mist p-6 text-ink-muted">
               The full write-up for this project is coming soon.
             </div>
+          )}
+
+          {project.sections?.map((section) => (
+            <Section key={section.title} title={section.title}>
+              <div className="space-y-4">
+                {section.paragraphs.map((para) => (
+                  <p key={para} className="leading-relaxed">
+                    {para}
+                  </p>
+                ))}
+              </div>
+            </Section>
+          ))}
+
+          {project.progress && (
+            <Section title="Progress">
+              <ProgressTracker stages={project.progress} />
+            </Section>
           )}
 
           {project.problem && (
