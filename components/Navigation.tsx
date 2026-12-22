@@ -22,7 +22,7 @@ export default function Navigation() {
 
         {/* Desktop */}
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex gap-8 text-sm">
+          <ul className="flex gap-8 text-base">
             {navItems.map(({ href, label }) => {
               const active = isActive(pathname, href)
               return (
