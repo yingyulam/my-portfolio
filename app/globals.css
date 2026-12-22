@@ -36,9 +36,24 @@
 
 @layer base {
   html {
-    /* 1rem = 18px instead of 16px: scales all text, headings and spacing up 12.5% */
-    font-size: 112.5%;
+    /*
+     * Base size (1rem) by screen width. All text, headings and spacing scale from it.
+     *   Phones (< 640px):       15px
+     *   Tablets (640–1023px):   16px
+     *   Laptops/desktops:       18px
+     */
+    font-size: 93.75%;
     scroll-behavior: smooth;
+  }
+  @media (min-width: 640px) {
+    html {
+      font-size: 100%;
+    }
+  }
+  @media (min-width: 1024px) {
+    html {
+      font-size: 112.5%;
+    }
   }
 
   body {
