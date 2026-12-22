@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design tokens — "White & Soft Lilac", light theme only.
+ * White dominates; lilac adds personality in small doses.
+ * Dusty purple is 3.7:1 on white, so it is for decoration, borders and
+ * active indicators. Text-size links and button fills use plum (6:1).
+ */
+@theme {
+  /* Backgrounds */
+  --color-canvas: #ffffff;     /* main background */
+  --color-mist: #f9f7fc;     /* alternate section backgrounds */
+  --color-lilac: #eee8f6;    /* cards, highlights */
+  --color-lavender: #d8c9ea; /* decorative accents */
+
+  /* Accent */
+  --color-dusty: #9679b5;    /* active states, decoration, large text */
+  --color-plum: #725699;     /* links, button fills (AA on white + lilac) */
+
+  /* Text & lines */
+  --color-ink: #302a36;      /* main text */
+  --color-ink-muted: #6b6473;/* secondary text */
+  --color-line: #e7e2ee;     /* borders, dividers */
+
+  /* Type scale — the small sizes are bumped up from Tailwind's defaults for readability */
+  --text-xs: 0.875rem;   /* 14px (default 12) — labels, dates, tags */
+  --text-sm: 1rem;       /* 16px (default 14) — nav, footer, captions */
+  --text-base: 1.125rem; /* 18px (default 16) — body text */
+  --text-lg: 1.25rem;    /* 20px (default 18) — intros, lead paragraphs */
+
+  /* Type — resolved at runtime so pairings can be swapped */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-label: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    /* 1rem = 17px instead of 16px: scales all text, headings and spacing up ~6% */
+    font-size: 106.25%;
+    scroll-behavior: smooth;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-lavender);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-dusty);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Underline that draws in on hover */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 250ms ease;
+  }
+  .link-draw:hover,
+  .link-draw:focus-visible {
+    background-size: 100% 1.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
