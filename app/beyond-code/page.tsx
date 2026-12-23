@@ -1,34 +1,24 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Reveal from '@/components/Reveal'
-import { clayGallery } from '@/lib/data'
+import { clayGallery, type Photo } from '@/lib/data'
 
 export const metadata: Metadata = {
   title: 'Beyond Code',
   description: 'Creative projects and interests outside of work and school.',
 }
 
-export default function BeyondCodePage() {
+/** Deals photos into columns row by row: photo 1 → column 1, photo 2 → column 2, and so on. */
+function Gallery({ photos, columns }: { photos: Photo[]; columns: number }) {
+  const cols: Photo[][] = Array.from({ length: columns }, () => [])
+  photos.forEach((photo, i) => cols[i % columns].push(photo))
+
   return (
-    <div className="mx-auto max-w-6xl px-6 pt-16 md:pt-24">
-      <header className="max-w-3xl">
-        <p className="rise font-label text-xs uppercase tracking-widest text-dusty">Beyond Code</p>
-        <h1 className="rise mt-3 text-4xl leading-tight md:text-5xl" style={{ animationDelay: '60ms' }}>
-          Beyond code
-        </h1>
-        <p className="rise mt-6 text-lg leading-relaxed text-ink-muted" style={{ animationDelay: '120ms' }}>
-          Creative projects and interests outside of work and school.
-        </p>
-      </header>
-
-      <section className="mt-14 border-t border-line pt-10">
-        <h2 className="text-2xl">{clayGallery.title}</h2>
-        <p className="mt-3 max-w-[60ch] leading-relaxed text-ink-muted">{clayGallery.intro}</p>
-
-        {/* Masonry-style columns: each photo keeps its own shape, nothing is cropped */}
-        <div className="mt-8 columns-2 gap-4 md:columns-3 md:gap-6">
-          {clayGallery.photos.map((photo) => (
-            <Reveal key={photo.src} className="mb-4 break-inside-avoid md:mb-6">
+    <div className="flex items-start gap-4 md:gap-6">
+      {cols.map((col, c) => (
+        <div key={c} className="flex min-w-0 flex-1 flex-col gap-4 md:gap-6">
+          {col.map((photo) => (
+            <Reveal key={photo.src}>
               <figure>
                 <Image
                   src={photo.src}
@@ -44,6 +34,40 @@ export default function BeyondCodePage() {
               </figure>
             </Reveal>
           ))}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export default function BeyondCodePage() {
+  return (
+    <div className="mx-auto max-w-6xl px-6 pt-16 md:pt-24">
+      {/* No width cap, so the intro line spans the same width as the gallery below */}
+      <header>
+        <p className="rise font-label text-xs uppercase tracking-widest text-dusty">Beyond Code</p>
+        <h1 className="rise mt-3 text-4xl leading-tight md:text-5xl" style={{ animationDelay: '60ms' }}>
+          Beyond code
+        </h1>
+        <p className="rise mt-6 text-lg leading-relaxed text-ink-muted" style={{ animationDelay: '120ms' }}>
+          A little glimpse into my interests, hobbies, and the things I enjoy outside of work and school.
+        </p>
+      </header>
+
+      <section className="mt-14 border-t border-line pt-10">
+        <h2 className="text-2xl">{clayGallery.title}</h2>
+        <p className="mt-3 max-w-[60ch] leading-relaxed text-ink-muted">{clayGallery.intro}</p>
+
+        {/*
+          Masonry gallery: each photo keeps its own shape (nothing is cropped).
+          Photos are dealt across the columns left to right, so the first ones in
+          clayGallery form the top row. 2 columns on phones, 3 from medium screens up.
+        */}
+        <div className="mt-8 md:hidden">
+          <Gallery photos={clayGallery.photos} columns={2} />
+        </div>
+        <div className="mt-8 hidden md:block">
+          <Gallery photos={clayGallery.photos} columns={3} />
         </div>
       </section>
     </div>

@@ -96,18 +96,39 @@ export const clayGallery: { title: string; intro: string; photos: Photo[] } = {
   intro: "A few of my handbuilt clay pieces.",
   photos: [
     {
+      src: "/beyond-code/clay/flower-pot.jpg",
+      alt: "A yellow footed pot with a large pink flower and a green leaf on the front.",
+      caption: "Flower pot",
+      width: 768,
+      height: 1024,
+    },
+    {
+      src: "/beyond-code/clay/monster.jpg",
+      alt: "A pale blue clay monster with white horns, a toothy grin, and a cream belly patch, standing on a turntable.",
+      caption: "Hygge Monster",
+      width: 768,
+      height: 1024,
+    },
+    {
+      src: "/beyond-code/clay/christmas-tree-light.jpg",
+      alt: "A white glazed clay Christmas tree light with a yellow star on top, cut-out windows, and a small green gift beside its brown trunk.",
+      caption: "Christmas tree light",
+      width: 360,
+      height: 480,
+    },
+    {
+      src: "/beyond-code/clay/cat-mug.jpg",
+      alt: "A purple handbuilt mug held up outdoors, with a small orange cat and a stacked blue, green, and yellow shape set into a hollow in its side.",
+      caption: "A cup of all sorts",
+      width: 768,
+      height: 1024,
+    },
+    {
       src: "/beyond-code/clay/bunnies.jpg",
       alt: "Three glazed clay bunnies sitting in a row: a white one, a brown one, and a white one wearing a carrot necklace.",
       caption: "Blob bunnies with co-workers",
       width: 1024,
       height: 768,
-    },
-    {
-      src: "/beyond-code/clay/cat-mug.jpg",
-      alt: "A purple handbuilt mug held up outdoors, with a small orange cat and a stacked blue, green, and yellow shape set into a hollow in its side.",
-      caption: "Purple mug with a little orange cat",
-      width: 768,
-      height: 1024,
     },
     {
       src: "/beyond-code/clay/ghosts.jpg",
@@ -117,13 +138,6 @@ export const clayGallery: { title: string; intro: string; photos: Photo[] } = {
       height: 360,
     },
     {
-      src: "/beyond-code/clay/flower-pot.jpg",
-      alt: "A yellow footed pot with a large pink flower and a green leaf on the front.",
-      caption: "Flower pot",
-      width: 768,
-      height: 1024,
-    },
-    {
       src: "/beyond-code/clay/hedgehog-mug.jpg",
       alt: "A speckled white hedgehog mug with a brown rim and handle, little arms and feet on the front.",
       caption: "Hedgehog mug",
@@ -131,9 +145,9 @@ export const clayGallery: { title: string; intro: string; photos: Photo[] } = {
       height: 360,
     },
     {
-      src: "/beyond-code/clay/monster.jpg",
-      alt: "A pale blue clay monster with white horns, a toothy grin, and a cream belly patch, standing on a turntable.",
-      caption: "Friendly monster",
+      src: "/beyond-code/clay/bunny-cup.jpg",
+      alt: "A handbuilt pen holder held in a hand, glazed light blue outside and white with blue polka dots inside, with a small grey bunny with pink ears perched on the rim.",
+      caption: "Polka-dot pen holder with a bunny",
       width: 768,
       height: 1024,
     },

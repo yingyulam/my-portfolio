@@ -1,10 +1,12 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import ProjectCard from '@/components/ProjectCard'
-import { highlights, personalInfo, projects } from '@/lib/data'
+import { clayGallery, highlights, personalInfo, projects } from '@/lib/data'
 
 export default function Home() {
   const featured = projects.filter((p) => p.featured)
+  // Clay piece shown beside the highlights, linking to the Beyond Code page
+  const clayPick = clayGallery.photos.find((p) => p.src.endsWith('monster.jpg'))
 
   return (
     <>
@@ -92,8 +94,7 @@ export default function Home() {
       {/* Highlights: articles and features, each opening in a new tab */}
       {highlights.length > 0 && (
         <section className="mx-auto max-w-6xl px-6 py-20 md:py-24">
-          <p className="font-label text-xs uppercase tracking-widest text-dusty">Featured in</p>
-          <h2 className="mt-2 text-3xl">Highlights</h2>
+          <h2 className="text-3xl">Highlights</h2>
           <ul className="mt-10 grid gap-6 md:grid-cols-2">
             {highlights.map((h) => (
               <li key={h.href}>
@@ -120,6 +121,38 @@ export default function Home() {
                 </a>
               </li>
             ))}
+            {clayPick && (
+              <li>
+                <Link
+                  href="/beyond-code"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-canvas transition hover:-translate-y-1 hover:border-lavender hover:shadow-[0_12px_30px_-18px_rgba(114,86,153,0.45)] sm:flex-row"
+                >
+                  {/* Photo: on top on phones, on the left from small screens up */}
+                  <div className="relative aspect-[4/3] shrink-0 sm:aspect-auto sm:w-2/5">
+                    <Image
+                      src={clayPick.src}
+                      alt={clayPick.alt}
+                      fill
+                      sizes="(min-width: 768px) 220px, (min-width: 640px) 40vw, 100vw"
+                      className="object-cover object-[center_35%]"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-7">
+                    <p className="font-label text-xs uppercase tracking-widest text-dusty">Beyond code</p>
+                    <h3 className="mt-3 text-xl leading-snug transition group-hover:text-plum">Clay handbuilding</h3>
+                    <p className="mt-3 leading-relaxed text-ink-muted">
+                      Away from the keyboard, I make things with clay, like my Hygge Monster.
+                    </p>
+                    <span className="mt-auto pt-6 text-sm text-plum">
+                      See more in Beyond Code{' '}
+                      <span aria-hidden className="inline-block transition group-hover:translate-x-1">
+                        →
+                      </span>
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            )}
           </ul>
         </section>
       )}

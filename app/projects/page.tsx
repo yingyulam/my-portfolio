@@ -12,7 +12,8 @@ export default function ProjectsPage() {
         Things I&rsquo;ve built
       </h1>
       <p className="rise mt-6 max-w-[60ch] text-lg leading-relaxed text-ink-muted" style={{ animationDelay: '140ms' }}>
-        Professional, academic, personal and community projects. Select a project to read the full story.
+        Projects I&rsquo;ve worked on across professional, academic, personal, and community settings. Select a project
+        to explore the details.
       </p>
 
       <div className="rise mt-12" style={{ animationDelay: '200ms' }}>

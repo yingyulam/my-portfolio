@@ -50,54 +50,57 @@ function Timeline({ entries }: { entries: TimelineEntry[] }) {
               entry.featured ? 'top-[1.75rem] border-plum bg-plum ring-4 ring-lavender' : 'top-1.5 border-dusty bg-lilac'
             }`}
           />
-          {/* Featured entries sit in a soft panel for a little extra emphasis */}
-          <div className={entry.featured ? 'rounded-2xl border border-lavender bg-mist p-5' : ''}>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-xl leading-snug">
-                {entry.title}
-                {entry.status && <StatusBadge status={entry.status} />}
-              </h3>
-              <span className="whitespace-nowrap font-label text-xs text-ink-muted">{entry.period}</span>
-            </div>
-            {(entry.org || entry.place) && (
-              <p className="mt-1 text-ink-muted">
-                {entry.org}
-                {entry.org && entry.place && ' · '}
-                {entry.place}
-              </p>
-            )}
-            {entry.topic && (
-              <p className="mt-3">
-                <span className="font-label text-xs uppercase tracking-widest text-dusty">Research topic</span>
-                <span className="mt-1 block font-display text-lg italic leading-snug text-plum">{entry.topic}</span>
-              </p>
-            )}
-            {entry.highlights && (
-              <ul className="mt-3 space-y-2">
-                {entry.highlights.map((h) => (
-                  <li key={h} className="flex gap-3 leading-relaxed">
-                    <span aria-hidden className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-dusty" />
-                    <span>{h}</span>
-                  </li>
+          {/* Featured entries sit in a soft panel for a little extra emphasis.
+              The text fades in on scroll; the timeline line and dot stay in place. */}
+          <Reveal>
+            <div className={entry.featured ? 'rounded-2xl border border-lavender bg-mist p-5' : ''}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-xl leading-snug">
+                  {entry.title}
+                  {entry.status && <StatusBadge status={entry.status} />}
+                </h3>
+                <span className="whitespace-nowrap font-label text-xs text-ink-muted">{entry.period}</span>
+              </div>
+              {(entry.org || entry.place) && (
+                <p className="mt-1 text-ink-muted">
+                  {entry.org}
+                  {entry.org && entry.place && ' · '}
+                  {entry.place}
+                </p>
+              )}
+              {entry.topic && (
+                <p className="mt-3">
+                  <span className="font-label text-xs uppercase tracking-widest text-dusty">Research topic</span>
+                  <span className="mt-1 block font-display text-lg italic leading-snug text-plum">{entry.topic}</span>
+                </p>
+              )}
+              {entry.highlights && (
+                <ul className="mt-3 space-y-2">
+                  {entry.highlights.map((h) => (
+                    <li key={h} className="flex gap-3 leading-relaxed">
+                      <span aria-hidden className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-dusty" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {entry.link &&
+                (entry.link.href.startsWith('http') ? (
+                  <a
+                    href={entry.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-draw mt-3 inline-block text-sm text-plum"
+                  >
+                    {entry.link.label} ↗
+                  </a>
+                ) : (
+                  <Link href={entry.link.href} className="link-draw mt-3 inline-block text-sm text-plum">
+                    {entry.link.label} →
+                  </Link>
                 ))}
-              </ul>
-            )}
-            {entry.link &&
-              (entry.link.href.startsWith('http') ? (
-                <a
-                  href={entry.link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-draw mt-3 inline-block text-sm text-plum"
-                >
-                  {entry.link.label} ↗
-                </a>
-              ) : (
-                <Link href={entry.link.href} className="link-draw mt-3 inline-block text-sm text-plum">
-                  {entry.link.label} →
-                </Link>
-              ))}
-          </div>
+            </div>
+          </Reveal>
         </li>
       ))}
     </ol>
@@ -192,7 +195,7 @@ export default function AboutPage() {
           <Section title="Skills">
             <div className="space-y-7">
               {skills.map(({ group, items }) => (
-                <div key={group}>
+                <Reveal key={group}>
                   <h3 className="font-label text-xs uppercase tracking-widest text-dusty">{group}</h3>
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {items.map((item) => (
@@ -201,7 +204,7 @@ export default function AboutPage() {
                       </li>
                     ))}
                   </ul>
-                </div>
+                </Reveal>
               ))}
             </div>
           </Section>
