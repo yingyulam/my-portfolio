@@ -69,7 +69,9 @@ export default async function ProjectPage({ params }: Props) {
       project.learned,
   )
   const [cover, ...moreImages] = project.images ?? []
-  const hasLinks = Boolean(project.links?.github || project.links?.demo || project.links?.prototype)
+  const hasLinks = Boolean(
+    project.links?.github || project.links?.demo || project.links?.prototype || project.links?.other?.length,
+  )
 
   return (
     <article className="mx-auto max-w-6xl px-6 pt-12 md:pt-16">
@@ -169,6 +171,17 @@ export default async function ProjectPage({ params }: Props) {
                         </p>
                       </div>
                     )}
+                    {project.links?.other?.map((l) => (
+                      <a
+                        key={l.href}
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-full border border-dusty bg-canvas px-4 py-2 text-sm text-plum transition hover:-translate-y-0.5 hover:border-plum"
+                      >
+                        {l.label} ↗
+                      </a>
+                    ))}
                   </div>
                 ) : null}
                 {project.linksNote && (

@@ -207,7 +207,13 @@ export type Project = {
   roleNote?: string
   tech?: string[]
   /** demo = finished live app; prototype = early, unfinished version */
-  links?: { github?: string; demo?: string; prototype?: string }
+  links?: {
+    github?: string
+    demo?: string
+    prototype?: string
+    /** Any other links, shown as extra buttons, e.g. { label: "Observable notebook", href: "…" } */
+    other?: { label: string; href: string }[]
+  }
   /** Shown when there are no links, e.g. "Proprietary company code" */
   linksNote?: string
   /** Free-form sections, shown first on the detail page, in order */
@@ -427,6 +433,56 @@ export const projects: Project[] = [
     results: [
       { value: "0.122 → 0.057", label: "Correlation between confidence and model error on held-out validation data" },
       { value: "215 students", label: "44 Python programming problems in the ProgFeed dataset" },
+    ],
+  },
+  {
+    slug: "at-home-or-adrift",
+    title: "At Home or Adrift",
+    category: "Academic",
+    summary:
+      "An interactive data story that lets users explore Canadian health survey data and draw their own insights about how location, weather, sense of belonging, age, income, and education relate to immigrants’ mental health.",
+    period: "Mar – Apr 2025",
+    role: "Team of two",
+    roleNote: "Course project for CS 7250 Information Visualization",
+    tech: ["JavaScript", "D3.js", "Observable", "React", "Vite", "Python (pandas)", "Vercel"],
+    links: {
+      demo: "https://mental-health-canada.vercel.app/",
+      github: "https://github.com/yingyulam/mental-health",
+      other: [
+        { label: "Observable notebook", href: "https://observablehq.com/@learning-visualization/at-home-or-adrift" },
+      ],
+    },
+    images: [
+      {
+        src: "/projects/at-home-or-adrift/choropleth.jpg",
+        alt: "Choropleth map of Canada titled “Map of Canadian Self-rated Mental Health”, with dropdowns set to Immigrant and Excellent. Provinces are shaded from pale yellow to dark blue by the share of immigrants reporting excellent mental health, from about 30% to 36%.",
+        caption: "Choropleth map, filtered by immigration status and mental health level",
+        width: 1600,
+        height: 1380,
+        kind: "photo",
+      },
+    ],
+    problem:
+      "Which factors relate to immigrants’ mental health in Canada, and how do immigrants compare with non-immigrants? The survey data that could answer this is large and hard to explore. Rather than hand users one conclusion, we wanted them to explore the data and reach their own.",
+    approach: [
+      "Processed the Canadian Community Health Survey (130,000 respondents), climate, and map data into 10 chart-ready datasets with Python and pandas.",
+      "Compared groups by percentage, since non-immigrant respondents outnumber immigrants about five to one.",
+      "Built 5 of the 8 interactive D3.js charts: the choropleth map, icon arrays, scatterplot, hexbin map with click-to-pie, and grouped bar chart.",
+      "Let users explore on their own with dropdown and radio filters, click-to-drill-down, and tooltips.",
+      "Designed for accessibility: a colour-blind-friendly palette, a hexbin map that gives small provinces equal weight, and icon arrays that show percentages as people.",
+      "Migrated the Observable notebook on my own to a React and Vite app on Vercel.",
+    ],
+    results: [
+      { value: "130,000", label: "Survey respondents made explorable" },
+      { value: "8", label: "Interactive D3.js visualizations, 5 built by me" },
+      { value: "3", label: "Public data sources combined" },
+      { value: "32.0% vs. 27.3%", label: "Immigrants vs. non-immigrants reporting excellent mental health" },
+    ],
+    outcome: [
+      "Immigrants report excellent mental health more often (32.0% vs. 27.3%), the largest gap between the groups.",
+      "A very strong sense of belonging appears to benefit immigrants more.",
+      "Immigrants start with higher scores when young, dip in middle age, and converge with non-immigrants later in life.",
+      "Contrary to our assumption, cold weather showed little link to mental health.",
     ],
   },
 ]
