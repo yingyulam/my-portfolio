@@ -168,7 +168,7 @@ export default function StyleguidePage() {
             <nav className="flex flex-wrap items-center justify-between gap-4" aria-label="Sample navigation">
               <span className="font-display text-xl">Yingyu Lin</span>
               <ul className="flex flex-wrap gap-6 text-sm">
-                {['About', 'Projects', 'Beyond Code', 'Journal', 'Contact'].map((item) => (
+                {['About', 'Projects', 'Beyond Code', 'Blog', 'Contact'].map((item) => (
                   <li key={item}>
                     {item === 'Projects' ? (
                       <span className="border-b-2 border-dusty pb-1 text-plum">{item}</span>
@@ -205,7 +205,7 @@ export default function StyleguidePage() {
           </div>
           <Caption>Buttons, links, category tags (lilac) and tech tags (outline)</Caption>
 
-          {/* Cards + journal */}
+          {/* Cards + blog */}
           <div className="mt-12 grid gap-10 lg:grid-cols-2">
             <div>
               <a
@@ -251,11 +251,11 @@ export default function StyleguidePage() {
                   ),
                 )}
               </ul>
-              <Caption>Journal list · title turns plum on hover</Caption>
+              <Caption>Blog list · title turns plum on hover</Caption>
 
               <blockquote className="mt-10 border-l-4 border-lavender bg-lilac px-6 py-5">
                 <p className="font-display text-2xl italic leading-snug">
-                  &ldquo;A pull quote from a journal post would sit on soft lilac like this.&rdquo;
+                  &ldquo;A pull quote from a blog post would sit on soft lilac like this.&rdquo;
                 </p>
                 <footer className="mt-3 font-label text-xs text-plum">— Placeholder</footer>
               </blockquote>

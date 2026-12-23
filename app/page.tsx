@@ -1,14 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import ProjectCard from '@/components/ProjectCard'
-import { personalInfo, projects } from '@/lib/data'
-
-const explore = [
-  { href: '/about', title: 'About', text: 'My background, education and experience.' },
-  { href: '/projects', title: 'Projects', text: 'Professional, academic, personal and community work.' },
-  { href: '/beyond-code', title: 'Beyond Code', text: 'Creative projects, travel and life away from the keyboard.' },
-  { href: '/journal', title: 'Journal', text: 'Writing on technology, learning, career and reflections.' },
-]
+import { highlights, personalInfo, projects } from '@/lib/data'
 
 export default function Home() {
   const featured = projects.filter((p) => p.featured)
@@ -96,29 +89,40 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Explore */}
-      <section className="mx-auto max-w-6xl px-6 py-20 md:py-24">
-        <p className="font-label text-xs uppercase tracking-widest text-dusty">Explore</p>
-        <h2 className="mt-2 text-3xl">Around the site</h2>
-        <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
-          {explore.map((item, i) => (
-            <li key={item.href} className="bg-canvas">
-              <Link href={item.href} className="group flex h-full gap-5 p-7 transition hover:bg-mist">
-                <span className="font-label text-xs text-dusty">0{i + 1}</span>
-                <span className="flex-1">
-                  <span className="flex items-center justify-between font-display text-xl transition group-hover:text-plum">
-                    {item.title}
-                    <span aria-hidden className="text-dusty transition group-hover:translate-x-1">
-                      →
-                    </span>
+      {/* Highlights: articles and features, each opening in a new tab */}
+      {highlights.length > 0 && (
+        <section className="mx-auto max-w-6xl px-6 py-20 md:py-24">
+          <p className="font-label text-xs uppercase tracking-widest text-dusty">Featured in</p>
+          <h2 className="mt-2 text-3xl">Highlights</h2>
+          <ul className="mt-10 grid gap-6 md:grid-cols-2">
+            {highlights.map((h) => (
+              <li key={h.href}>
+                <a
+                  href={h.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex h-full flex-col rounded-2xl border border-line bg-canvas p-7 transition hover:-translate-y-1 hover:border-lavender hover:shadow-[0_12px_30px_-18px_rgba(114,86,153,0.45)]"
+                >
+                  <p className="font-label text-xs uppercase tracking-widest text-dusty">
+                    {h.source} · {h.date}
+                  </p>
+                  <h3 className="mt-3 text-xl leading-snug transition group-hover:text-plum">{h.title}</h3>
+                  <p className="mt-3 leading-relaxed text-ink-muted">{h.summary}</p>
+                  {h.quote && (
+                    <blockquote className="mt-5 border-l-2 border-lavender pl-4 font-display italic leading-relaxed text-plum">
+                      &ldquo;{h.quote}&rdquo;
+                    </blockquote>
+                  )}
+                  <span className="mt-auto pt-6 text-sm text-plum">
+                    Read the article <span aria-hidden>↗</span>
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </span>
-                  <span className="mt-2 block text-ink-muted">{item.text}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Call to action */}
       <section className="mx-auto max-w-6xl px-6">

@@ -43,9 +43,36 @@ export const aboutStory: { title: string; paragraphs: string[] }[] = [
   {
     title: "Beyond the code",
     paragraphs: [
-      "Outside of work and school, I’m a mom of two who enjoys clay handbuilding, creative projects, and spending time outdoors with my family. I also love travelling, although trips take a little more planning with young children!",
+      "Outside of work and school, I’m a mom of two who enjoys clay handbuilding, exploring cultural events, and spending time outdoors with my family. I also love travelling, although trips take a little more planning with young children!",
       "Community involvement has been part of my life since my undergraduate days. Today, I volunteer at my daughter’s school, including helping with its weekly hot lunch program. After volunteering for a month, I noticed how much time volunteers spent identifying lunch orders for absent students and coordinating the distribution of those meals. I came up with the idea of streamlining this process with software and started developing a solution. It’s been really encouraging to see how much the PAC community appreciates the idea and how helpful they think it could be.",
     ],
+  },
+]
+
+// ----- Highlights (Home page) -----
+// Articles and features about me. Each one is a card that opens the link in a new tab.
+
+export type Highlight = {
+  title: string
+  /** Who published it, e.g. "Northeastern University Vancouver" */
+  source: string
+  /** e.g. "Dec 11, 2026" */
+  date: string
+  href: string
+  summary: string
+  /** Optional short quote of mine from the article */
+  quote?: string
+}
+
+export const highlights: Highlight[] = [
+  {
+    title: "Co-op Chronicles: Students Share Their Journeys in Industry",
+    source: "Northeastern University Vancouver",
+    date: "Dec 11, 2026",
+    href: "https://vancouver.northeastern.edu/co-op-chronicles-dec-2026/",
+    summary:
+      "Featured in the December edition of Co-op Chronicles, sharing my experience as a Software Developer Co-op on Kardium’s Medical Device Software UI Team.",
+    quote: "I discovered that communication was one of my strengths, something my supervisor pointed out more than once.",
   },
 ]
 
@@ -249,7 +276,7 @@ export const volunteer: TimelineEntry[] = [
     period: "Nov 2009 – Dec 2010",
     highlights: [
       "Selected from over 2,000 applicants as one of four Cultural Information Specialists in Guangzhou’s inaugural cohort of 76 pilot service station volunteers for the 16th Asian Games.",
-      "Promoted Lingnan culture through cultural activity planning, bilingual visitor outreach, event photography, and newsletter writing.",
+      "Promoted Lingnan culture （岭南文化） through cultural activity planning, bilingual visitor outreach, event photography, and newsletter writing.",
     ],
   },
 ]

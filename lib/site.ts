@@ -2,7 +2,7 @@ export const navItems = [
   { href: '/about', label: 'About' },
   { href: '/projects', label: 'Projects' },
   { href: '/beyond-code', label: 'Beyond Code' },
-  { href: '/journal', label: 'Journal' },
+  { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
 ] as const
 
