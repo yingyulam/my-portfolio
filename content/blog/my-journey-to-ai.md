@@ -8,28 +8,30 @@ draft: false
 
 Yes, I'm a current MSCS student. But unlike many students who entered this field when AI was already popular, I started my MSCS as a career changer in 2021. That was the pre-AI era!
 
-Back then, I learned all the fundamentals and solved problems by hand-typing code. I even learned how to use Vim in my Algorithms and Data Structures course. I might have been the only student who continued using Vim until the end of the semester, as other students gradually transitioned to Visual Studio Code. Believe it or not, I loved the immersive feeling of writing code in that old-school editor. Of course, I also enjoyed using IDEs like IntelliJ!
+Back then, I learned all the fundamentals and solved problems by hand-typing code. In my Algorithms and Data Structures course, I even learned how to use Vim. I might have been the only student who stuck with it until the end of the semester, as everyone else gradually transitioned to Visual Studio Code. Believe it or not, I loved the immersive feeling of writing code in that old-school editor. Of course, I enjoyed using IDEs like IntelliJ, too!
 
-Then my second baby came along, and I took nearly two years off from school to be a full-time parent.
+Then my second baby came along, and I stepped away from school for nearly two years to focus on being a full-time parent.
 
-When I returned to school, AI was everywhere. Naturally, I started exploring it. I was amazed by how much it could help me learn. It became my learning buddy, helping me understand difficult concepts and explore different ways to solve problems. I continued using it when I joined the industry as a software developer co-op. I often asked it to create tailored mini-lectures when I needed to learn unfamiliar technologies or concepts. I also used it as a thinking partner to discuss how to design a system, choose appropriate design patterns, and work through different solutions to a problem. At that point, though, my experience was still mostly with generative AI.
+By the time I returned, AI was everywhere. Naturally, I was curious to explore it. I started experimenting with generative AI, using it as a tool to help me bring my ideas to life more efficiently, including troubleshooting and debugging along the way.
 
-Around that time, I had an interview with a government agency. The interview turned out to be a valuable experience for a different reason. It made me realize how much companies valued AI knowledge and experience. I could sense it from the questions they asked and the way they responded to my answers.
+That changed when I joined the industry as a software developer co-op. I gradually started using AI in a much broader way. It became my learning buddy, helping me understand unfamiliar technologies and difficult concepts. Whenever I needed to get up to speed with something new, I'd ask it to put together tailored mini-lectures. Beyond that, I found it useful as a thinking partner: discussing system design, weighing different design patterns, and working through alternative solutions to a problem.
 
-That got me thinking about how much I actually knew about AI. And I realized I had quite a bit of catching up to do! I had been using generative AI, but I hadn't explored AI agents. I had never tried AI-assisted development, either, even though it seemed to be becoming common among developers.
+At that point, however, my experience was still largely limited to generative AI.
 
-Looking back, I'm actually grateful for that interview. It helped me recognize an area where I wanted to grow, and I decided to take the initiative to explore it further.
+Around that time, I interviewed with a government agency. Although I didn't get the position, the interview turned out to be valuable for a different reason. It made me realize just how much companies valued AI knowledge and experience. I could sense this from both the questions I was asked and the way the interviewers responded to my answers.
 
-So, I decided to take action.
+It got me thinking: how much did I actually know about AI? I realized that, although I had been using generative AI in my work, my experience was still quite limited. There was clearly much more happening in the AI space that I hadn't explored yet.
 
-I signed up for a four-week program focused on building AI applications, where I learned how to build my own AI agents. During the program, I built **Travel with Tots**, a travel-planning application designed for families with young children. I also got my first hands-on experience with Claude Code and AI-assisted development.
+That realization prompted me to look for opportunities to learn more. Before long, I had signed up for a four-week program focused on building AI applications, which opened the door to a whole new area of exploration.
 
-After that, I continued exploring AI-assisted development through a collaborative research capstone project. It was exciting to see how AI could help us accomplish more. At the same time, I realized that having a solid foundation in computer science was still essential. AI could help us move faster, but we still needed to understand the problems, evaluate solutions, and make good technical decisions.
+During the program, I learned how to build my own AI agents. I also got my first hands-on experience with Claude Code and AI-assisted development. As part of the program, I developed **Travel with Tots**, a travel-planning application designed for families with young children.
+
+My exploration didn't stop there. Through a collaborative research capstone project, I continued experimenting with AI-assisted development. It was exciting to see how much more we could accomplish with AI. At the same time, the experience reinforced something important: a solid foundation in computer science was still essential. Although AI could help us move faster, we still needed to understand the problems, evaluate potential solutions, and make sound technical decisions.
 
 ## What's Next?
 
-My journey with AI hasn't stopped. I'm still learning, experimenting, and figuring out how to use these tools to solve problems more efficiently.
+My journey with AI is far from over. I'm still learning, experimenting, and figuring out how to put these tools to work to solve problems more efficiently.
 
-Recently, I had a conversation with a senior manager about how AI is changing the software development industry. She mentioned that AI is making the job market more challenging because it can now handle so much work more efficiently. But she also said that, for problem solvers like me, this could actually be good news!
+Recently, I had a conversation with a senior manager about how AI is changing the software development industry. She mentioned that, with AI now capable of handling so much work more efficiently, the job market is becoming more challenging. But she also offered a different perspective: for problem solvers like me, this could actually be good news!
 
-I found that perspective encouraging. There's still so much to explore, and I'm excited to keep learning how to use AI to build things and solve problems in new ways. I don't know exactly where AI will take software development next, but I'm looking forward to being part of that journey.
+I found that perspective encouraging. There's still so much to explore, and I'm excited to keep learning, building things, and discovering new ways to solve problems with AI. While I don't know exactly where AI will take software development next, I'm looking forward to being part of that journey.
