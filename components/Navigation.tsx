@@ -16,13 +16,20 @@ export default function Navigation() {
   return (
     <header className="border-b border-line bg-canvas">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        <Link href="/" className="font-display text-xl tracking-tight transition hover:text-plum">
+        <Link href="/" className="group flex items-center gap-3 font-display text-xl tracking-tight transition hover:text-plum">
+          {/* YL monogram */}
+          <span
+            aria-hidden
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-lavender bg-lilac text-base font-semibold tracking-normal text-plum transition group-hover:border-plum group-hover:bg-plum group-hover:text-canvas"
+          >
+            YL
+          </span>
           {personalInfo.name}
         </Link>
 
         {/* Desktop */}
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex gap-8 text-base">
+          <ul className="flex gap-8 text-sm">
             {navItems.map(({ href, label }) => {
               const active = isActive(pathname, href)
               return (
@@ -67,7 +74,7 @@ export default function Navigation() {
                   <Link
                     href={href}
                     aria-current={active ? 'page' : undefined}
-                    className={`block py-3 font-display text-2xl ${active ? 'text-plum' : 'text-ink'}`}
+                    className={`block py-3 font-display text-xl ${active ? 'text-plum' : 'text-ink'}`}
                   >
                     {label}
                   </Link>

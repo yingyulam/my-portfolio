@@ -23,10 +23,11 @@ export default function Home() {
             {personalInfo.degree} student at {personalInfo.school}
           </p>
 
-          <h1 className="rise mt-8 text-5xl leading-[1.05] lg:text-6xl" style={{ animationDelay: '80ms' }}>
+          <h1 className="rise mt-8 text-4xl leading-[1.05] md:text-5xl" style={{ animationDelay: '80ms' }}>
+            <span className="mb-1 block text-base italic text-dusty">Hi, I&rsquo;m</span>
             {personalInfo.name}
           </h1>
-          <p className="rise mt-3 font-display text-2xl italic text-dusty md:text-3xl" style={{ animationDelay: '140ms' }}>
+          <p className="rise mt-3 font-display text-xl italic text-dusty md:text-2xl" style={{ animationDelay: '140ms' }}>
             Software developer
           </p>
 
@@ -81,7 +82,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-label text-xs uppercase tracking-widest text-dusty">Selected work</p>
-              <h2 className="mt-2 text-4xl">Featured projects</h2>
+              <h2 className="mt-2 text-3xl">Featured projects</h2>
             </div>
             <Link href="/projects" className="link-draw text-sm text-plum">
               All projects →
@@ -98,14 +99,14 @@ export default function Home() {
       {/* Explore */}
       <section className="mx-auto max-w-6xl px-6 py-20 md:py-24">
         <p className="font-label text-xs uppercase tracking-widest text-dusty">Explore</p>
-        <h2 className="mt-2 text-4xl">Around the site</h2>
+        <h2 className="mt-2 text-3xl">Around the site</h2>
         <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
           {explore.map((item, i) => (
             <li key={item.href} className="bg-canvas">
               <Link href={item.href} className="group flex h-full gap-5 p-7 transition hover:bg-mist">
                 <span className="font-label text-xs text-dusty">0{i + 1}</span>
                 <span className="flex-1">
-                  <span className="flex items-center justify-between font-display text-2xl transition group-hover:text-plum">
+                  <span className="flex items-center justify-between font-display text-xl transition group-hover:text-plum">
                     {item.title}
                     <span aria-hidden className="text-dusty transition group-hover:translate-x-1">
                       →
@@ -123,7 +124,7 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-6">
         <div className="rounded-3xl bg-lilac px-8 py-12 md:flex md:items-center md:justify-between md:gap-10 md:px-12">
           <div>
-            <h2 className="text-4xl">Let&rsquo;s connect</h2>
+            <h2 className="text-3xl">Let&rsquo;s connect</h2>
             <p className="mt-3 max-w-[48ch] text-ink-muted">{personalInfo.seeking}</p>
           </div>
           <div className="mt-8 flex flex-wrap gap-4 md:mt-0 md:shrink-0">

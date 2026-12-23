@@ -15,7 +15,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         </span>
         {project.period && <span className="font-label text-xs text-ink-muted">{project.period}</span>}
       </div>
-      <h3 className="mt-5 text-2xl leading-snug transition group-hover:text-plum">{project.title}</h3>
+      <h3 className="mt-5 text-xl leading-snug transition group-hover:text-plum">{project.title}</h3>
       <p className="mt-3 flex-1 leading-relaxed text-ink-muted">{project.summary}</p>
       {project.tech && project.tech.length > 0 && (
         <p className="mt-5 font-label text-xs leading-relaxed text-ink-muted">

@@ -12,7 +12,7 @@ export const personalInfo = {
   degree: "MSCS",
   seeking: "Seeking junior and entry-level Software Developer opportunities in 2027.",
   intro:
-    "I'm a software developer with an interdisciplinary background in computer science and biotechnology research. I enjoy building practical software, solving problems, and exploring how technology can make everyday tasks easier. Outside of coding, I enjoy creative projects, discovering new places whenever I get the chance, and finding ways to contribute to my community.",
+    "With an interdisciplinary background in computer science and biotechnology research, I enjoy building practical software, solving problems, and exploring how technology can make everyday tasks easier. Outside of coding, I enjoy creative projects, discovering new places whenever I get the chance, and finding ways to contribute to my community.",
 }
 
 export const skills = {

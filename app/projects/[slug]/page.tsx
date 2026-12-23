@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="border-t border-line pt-10">
-      <h2 className="text-3xl">{title}</h2>
+      <h2 className="text-2xl">{title}</h2>
       <div className="mt-6">{children}</div>
     </section>
   )
@@ -83,7 +83,7 @@ export default async function ProjectPage({ params }: Props) {
           <span className="rounded-full bg-lilac px-3 py-1 font-label text-xs text-plum">{project.category}</span>
           {project.status && <StatusBadge status={project.status} />}
         </div>
-        <h1 className="rise mt-5 text-4xl leading-tight md:text-5xl" style={{ animationDelay: '80ms' }}>
+        <h1 className="rise mt-5 text-3xl leading-tight md:text-4xl" style={{ animationDelay: '80ms' }}>
           {project.title}
         </h1>
         <p className="rise mt-6 max-w-[62ch] text-lg leading-relaxed text-ink-muted" style={{ animationDelay: '140ms' }}>
@@ -244,7 +244,7 @@ export default async function ProjectPage({ params }: Props) {
                   {project.results.map((r) => (
                     <div key={r.label} className="rounded-2xl bg-lilac p-5">
                       <dt className="sr-only">{r.label}</dt>
-                      <dd className="font-display text-3xl leading-tight text-plum">{r.value}</dd>
+                      <dd className="font-display text-2xl leading-tight text-plum">{r.value}</dd>
                       <dd className="mt-2 text-sm text-ink-muted">{r.label}</dd>
                     </div>
                   ))}
@@ -271,7 +271,7 @@ export default async function ProjectPage({ params }: Props) {
         <nav aria-label="More projects" className="mt-24 border-t border-line pt-10">
           <Link href={`/projects/${next.slug}`} className="group block">
             <span className="font-label text-xs uppercase tracking-widest text-dusty">Next project</span>
-            <span className="mt-3 flex items-center gap-3 font-display text-3xl transition group-hover:text-plum">
+            <span className="mt-3 flex items-center gap-3 font-display text-2xl transition group-hover:text-plum">
               {next.title}
               <span aria-hidden className="transition group-hover:translate-x-1">
                 →

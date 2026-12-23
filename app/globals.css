@@ -23,10 +23,10 @@
   --color-line: #e7e2ee;     /* borders, dividers */
 
   /* Type scale — the small sizes are bumped up from Tailwind's defaults for readability */
-  --text-xs: 0.875rem;   /* 14px (default 12) — labels, dates, tags */
-  --text-sm: 1rem;       /* 16px (default 14) — nav, footer, captions */
-  --text-base: 1.125rem; /* 18px (default 16) — body text */
-  --text-lg: 1.25rem;    /* 20px (default 18) — intros, lead paragraphs */
+  --text-xs: 0.8125rem;  /* 13px (default 12) — labels, dates, tags */
+  --text-sm: 0.9375rem;  /* 15px (default 14) — nav, footer, captions */
+  --text-base: 1.0625rem;/* 17px (default 16) — body text */
+  --text-lg: 1.1875rem;  /* 19px (default 18) — intros, lead paragraphs */
 
   /* Type — resolved at runtime so pairings can be swapped */
   --font-display: var(--font-fraunces), Georgia, serif;
@@ -38,9 +38,9 @@
   html {
     /*
      * Base size (1rem) by screen width. All text, headings and spacing scale from it.
-     *   Phones (< 640px):       15px
-     *   Tablets (640–1023px):   16px
-     *   Laptops/desktops:       18px
+     * Percentages respect each visitor's browser text-size setting.
+     *   Phones (< 640px):    15px
+     *   Everything wider:    16px (browser default)
      */
     font-size: 93.75%;
     scroll-behavior: smooth;
@@ -48,11 +48,6 @@
   @media (min-width: 640px) {
     html {
       font-size: 100%;
-    }
-  }
-  @media (min-width: 1024px) {
-    html {
-      font-size: 112.5%;
     }
   }
 

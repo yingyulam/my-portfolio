@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <div className="mx-auto max-w-6xl px-6 pt-24">
       <p className="font-label text-xs uppercase tracking-widest text-dusty">404</p>
-      <h1 className="mt-3 text-5xl">This page doesn&rsquo;t exist.</h1>
+      <h1 className="mt-3 text-4xl">This page doesn&rsquo;t exist.</h1>
       <p className="mt-6 text-lg text-ink-muted">It may have moved, or the link may be mistyped.</p>
       <Link
         href="/"

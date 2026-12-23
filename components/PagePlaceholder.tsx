@@ -13,7 +13,7 @@ export default function PagePlaceholder({
   return (
     <div className="mx-auto max-w-6xl px-6 pt-16 md:pt-24">
       <p className="font-label text-xs uppercase tracking-widest text-dusty">{kicker}</p>
-      <h1 className="mt-3 text-5xl leading-tight md:text-6xl">{title}</h1>
+      <h1 className="mt-3 text-4xl leading-tight md:text-5xl">{title}</h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted">{intro}</p>
 
       <div className="mt-14 max-w-2xl rounded-2xl border border-dashed border-lavender bg-mist p-6">
