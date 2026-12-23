@@ -8,9 +8,13 @@ draft: false
 
 Yes, I'm a current MSCS student. But unlike many students who entered this field when AI was already popular, I started my MSCS as a career changer in 2021. That was the pre-AI era!
 
+## Before AI Became Part of My Workflow
+
 Back then, I learned all the fundamentals and solved problems by hand-typing code. In my Algorithms and Data Structures course, I even learned how to use Vim. I might have been the only student who stuck with it until the end of the semester, as everyone else gradually transitioned to Visual Studio Code. Believe it or not, I loved the immersive feeling of writing code in that old-school editor. Of course, I enjoyed using IDEs like IntelliJ, too!
 
 Then my second baby came along, and I stepped away from school for nearly two years to focus on being a full-time parent.
+
+## My First Steps with Generative AI
 
 By the time I returned, AI was everywhere. Naturally, I was curious to explore it. I started experimenting with generative AI, using it as a tool to help me bring my ideas to life more efficiently, including troubleshooting and debugging along the way.
 
@@ -18,7 +22,9 @@ That changed when I joined the industry as a software developer co-op. I gradual
 
 At that point, however, my experience was still largely limited to generative AI.
 
-Around that time, I interviewed with a government agency. Although I didn't get the position, the interview turned out to be valuable for a different reason. It made me realize just how much companies valued AI knowledge and experience. I could sense this from both the questions I was asked and the way the interviewers responded to my answers.
+## Realizing There Was More to Explore
+
+After my co-op, I began looking into opportunities in the software industry. I applied to a few positions and was fortunate to get an interview with a government agency. Although I didn't get the position, the interview turned out to be valuable for a different reason. It made me realize just how much companies valued AI knowledge and experience. I could sense this from both the questions I was asked and the way the interviewers responded to my answers.
 
 It got me thinking: how much did I actually know about AI? I realized that, although I had been using generative AI in my work, my experience was still quite limited. There was clearly much more happening in the AI space that I hadn't explored yet.
 
