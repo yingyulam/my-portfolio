@@ -4,7 +4,8 @@ import type { Stage } from "@/components/ProgressTracker"
 export const personalInfo = {
   name: "Yingyu Lin",
   title: "Software Developer · MSCS Student",
-  email: "yingyulam@gmail.com",
+  nickname: "Rain",
+  email: "yingyu.rain.lin@gmail.com",
   github: "https://github.com/yingyulam/",
   linkedin: "https://www.linkedin.com/in/yingyulin1/",
   location: "Vancouver, BC",
@@ -15,12 +16,177 @@ export const personalInfo = {
     "With an interdisciplinary background in computer science and biotechnology research, I enjoy building practical software, solving problems, and exploring how technology can make everyday tasks easier. Outside of coding, I enjoy creative projects, discovering new places whenever I get the chance, and finding ways to contribute to my community.",
 }
 
-export const skills = {
-  languages: ["JavaScript", "TypeScript", "Python", "Java"],
-  frontend: ["React", "Next.js", "HTML/CSS", "Tailwind"],
-  backend: ["Node.js", "Express", "PostgreSQL", "MongoDB"],
-  tools: ["Git", "Docker", "AWS", "VS Code"]
+// ----- About page -----
+
+// DRAFT: written from resume facts only. Rewrite in your own words.
+// Each string is one paragraph.
+export const aboutBio: string[] = [
+  "I started out in science. I earned a thesis-based MS in Plant Sciences at the University of Alberta, publishing two peer-reviewed papers, and then worked as a research associate at Micropoint Bioscience in Santa Clara, where I co-developed a protein purification method that improved reagent production efficiency five-fold.",
+  "After a career break as a full-time parent, I returned to school for an MS in Computer Science at Northeastern University. During my co-op at Kardium, I designed and built a JavaFX application that helps teams explore clinician interaction data from medical device procedures.",
+  "Today I build practical software, from data tools to AI-assisted apps, and I’m looking for junior and entry-level software developer roles in 2027.",
+]
+
+export const skills: { group: string; items: string[] }[] = [
+  { group: "Languages", items: ["Java", "JavaScript", "Python", "SQL", "HTML/CSS", "C", "MATLAB", "R"] },
+  {
+    group: "Frameworks, libraries & AI",
+    items: ["React", "Node.js", "Express", "JavaFX", "Flask", "D3.js", "pandas", "LangGraph", "RAG", "OpenAI APIs"],
+  },
+  {
+    group: "Testing, CI/CD & tools",
+    items: ["JUnit", "Mockito", "TestFX", "Gradle", "TeamCity", "Git", "GitHub", "Bitbucket", "Claude Code"],
+  },
+  {
+    group: "Databases & cloud",
+    items: ["PostgreSQL", "SQLite", "MongoDB Atlas", "Supabase", "Render", "Vercel", "Cloudinary"],
+  },
+]
+
+export type TimelineEntry = {
+  title: string
+  /** Organization, or a short descriptor */
+  org?: string
+  place?: string
+  period: string
+  highlights?: string[]
+  /** Shown as a highlighted "Research topic" line under the organization */
+  topic?: string
+  /** Optional link: a page on this site (e.g. /projects/…) or a full https:// URL (opens in a new tab) */
+  link?: { href: string; label: string }
+  /** e.g. "In progress": shown as a small badge next to the title */
+  status?: string
+  /** Give this entry slightly more visual emphasis */
+  featured?: boolean
 }
+
+export const experience: TimelineEntry[] = [
+  {
+    title: "Software Developer Co-op",
+    org: "Kardium Inc.",
+    place: "Burnaby, BC",
+    period: "Sep 2025 – May 2026",
+    highlights: [
+      "Designed and developed a JavaFX application to query, filter, and export user interaction data across multiple clinical procedures (10,000+ events each), enabling UX design improvements and software debugging.",
+      "Cut procedure data loading from 10+ minutes to a few seconds with a Java loader for raw logs and cached JSON.",
+      "Introduced the team’s first automated UI testing with TestFX and wrote a JUnit/Mockito suite covering every class, extending test coverage from application logic to the interface.",
+      "Enabled company-wide access to UI interaction data by extending a legacy MATLAB–Java system (300+ data types) with UI event extraction and an extensible JSON output.",
+      "Ensured a smooth handoff by documenting 4 teams’ requirements, outlining the project’s architecture and data flow, and presenting the tool to technical and non-technical audiences.",
+      "Resolved a JavaFX packaging limitation, enabling standalone Windows executables with a reusable approach.",
+    ],
+    link: { href: "/projects/kardium-ux-analytics", label: "View project" },
+  },
+  {
+    title: "Career break",
+    org: "Full-time parenting",
+    period: "Jan 2019 – Aug 2021",
+  },
+  {
+    title: "Research Associate",
+    org: "Micropoint Bioscience Inc.",
+    place: "Santa Clara, CA",
+    period: "Jan 2017 – Dec 2018",
+    highlights: [
+      "Improved reagent production efficiency 5-fold by co-developing a new protein purification method.",
+      "Supported reagent quality control and R&D decisions through blood sample testing and data analysis.",
+    ],
+  },
+]
+
+// Reverse chronological order (most recent first).
+export const research: TimelineEntry[] = [
+  {
+    title: "Master’s Capstone Research",
+    org: "Northeastern University",
+    period: "Sep 2026 – Dec 2026",
+    topic: "Robust Personalization in Python Learning",
+    featured: true,
+    highlights: [
+      "Conducted research on learner modelling and knowledge tracing to support personalized Python learning, studying how learner-model errors affect personalization decisions and how the system recovers from them.",
+      "Implemented, trained, and evaluated the KT-IDEM knowledge tracing model on the ProgFeed dataset (215 students, 44 Python programming problems), and compared it with a teammate’s SSKT model trained on the same data.",
+      "Designed a Beta-based confidence representation for KT-IDEM, kept separate from mastery, with a disagreement rule that lowers confidence when observed answers contradict the model’s predictions; this cut the correlation between confidence and model error from 0.122 to 0.057 on held-out validation data.",
+      "Designed the shared learner-state interface that lets KT-IDEM and SSKT run interchangeably in experiments and in the team’s Python learning platform.",
+      "Co-developed the personalization policy that decides when learners progress.",
+      "Presented the project in a poster at the Khoury student showcase and wrote the KT-IDEM sections of the research report.",
+    ],
+  },
+  {
+    title: "Master’s Thesis Research",
+    org: "University of Alberta",
+    period: "2013 – 2016",
+    topic: "Plant Patatin-like Phospholipases and Hydroxy Fatty Acids",
+    highlights: [
+      "Analyzed fatty acid profiles of 1,000+ transgenic seed samples using GC-MS and TLC, calculating means and standard deviations and testing statistical significance with two-tailed t-tests in Excel.",
+      "Identified a gene associated with an average 17% reduction in hydroxy fatty acid content by screening six candidate genes across 20 transgenic lines each.",
+      "Published two peer-reviewed papers, including a first-author featured article in Plant Molecular Biology, and presented research at three national and international conferences.",
+    ],
+    link: {
+      href: "https://link.springer.com/article/10.1007/s11103-019-00915-w",
+      label: "Selected publication: Plant Molecular Biology – Featured Research Article",
+    },
+  },
+]
+
+export const volunteer: TimelineEntry[] = [
+  {
+    title: "Volunteer Software Developer",
+    org: "Local public elementary school – Parent Advisory Council (PAC)",
+    period: "Nov 2026 – Present",
+    status: "In progress",
+    featured: true,
+    highlights: [
+      "Identified an opportunity to improve the school’s hot lunch ordering process after volunteering with the PAC for a month.",
+      "Initiated a community software project to streamline and automate hot lunch ordering.",
+    ],
+    link: { href: "/projects/pac-hot-lunch-helper", label: "View project" },
+  },
+  {
+    title: "Parent Volunteer",
+    org: "Local public elementary school",
+    period: "Sep 2024 – Present",
+    highlights: [
+      "Volunteer at classroom and school events, including mystery reading, field trips, and the year-end carnival.",
+      "Support the school’s weekly hot lunch program through PAC volunteering (since Nov 2026).",
+    ],
+  },
+  {
+    title: "Open House Volunteer",
+    org: "Minoru Centre for Active Living, City of Richmond",
+    period: "Sep 2022",
+    highlights: ["Supported the centre’s open house event."],
+  },
+  {
+    title: "Conference Coordinator",
+    org: "11th International Symposium on Biocatalysis and Agricultural Biotechnology & 2015 Phytola Science Meeting",
+    period: "Sep 2015",
+    highlights: ["Coordinated two scientific conferences."],
+  },
+  {
+    title: "Cultural Information Specialist",
+    org: "Guangzhou Asian Games Organizing Committee",
+    period: "Nov 2009 – Dec 2010",
+    highlights: [
+      "Selected from over 2,000 applicants as one of four Cultural Information Specialists in Guangzhou’s inaugural cohort of 76 pilot service station volunteers for the 16th Asian Games.",
+      "Promoted Lingnan culture through cultural activity planning, bilingual visitor outreach, event photography, and newsletter writing.",
+    ],
+  },
+]
+
+export const education: TimelineEntry[] = [
+  {
+    title: "MS in Computer Science",
+    org: "Northeastern University",
+    place: "Vancouver, BC",
+    period: "Sep 2021 – Expected May 2027",
+    highlights: ["GPA 4.0/4.0", "Parental leave: May 2023 – Dec 2024"],
+  },
+  {
+    title: "MS in Plant Sciences (thesis-based)",
+    org: "University of Alberta",
+    place: "Edmonton, AB",
+    period: "Jun 2016",
+    highlights: ["2 peer-reviewed publications"],
+  },
+]
 
 export type ProjectCategory = "Professional" | "Academic" | "Personal" | "Community"
 

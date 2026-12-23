@@ -7,7 +7,6 @@ export default function Footer() {
     { href: `mailto:${personalInfo.email}`, label: 'Email' },
     { href: personalInfo.github, label: 'GitHub' },
     { href: personalInfo.linkedin, label: 'LinkedIn' },
-    { href: '/resume.pdf', label: 'Resume' },
   ]
 
   return (

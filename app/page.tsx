@@ -134,12 +134,6 @@ export default function Home() {
             >
               Get in touch
             </Link>
-            <a
-              href="/resume.pdf"
-              className="rounded-full border border-dusty bg-canvas px-6 py-3 text-sm text-plum transition hover:-translate-y-0.5 hover:border-plum"
-            >
-              Resume (PDF)
-            </a>
           </div>
         </div>
       </section>
