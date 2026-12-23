@@ -49,6 +49,70 @@ export const aboutStory: { title: string; paragraphs: string[] }[] = [
   },
 ]
 
+// ----- Beyond Code page -----
+
+export type Photo = {
+  /** Stored in public/beyond-code/… */
+  src: string
+  /** Describes the photo for screen readers */
+  alt: string
+  /** Short line shown under the photo (optional) */
+  caption?: string
+  /** The image's pixel size */
+  width: number
+  height: number
+}
+
+/** Clay handbuilding gallery. Photos appear in this order. */
+export const clayGallery: { title: string; intro: string; photos: Photo[] } = {
+  title: "Clay handbuilding",
+  intro: "A few of my handbuilt clay pieces.",
+  photos: [
+    {
+      src: "/beyond-code/clay/bunnies.jpg",
+      alt: "Three glazed clay bunnies sitting in a row: a white one, a brown one, and a white one wearing a carrot necklace.",
+      caption: "Blob bunnies with co-workers",
+      width: 1024,
+      height: 768,
+    },
+    {
+      src: "/beyond-code/clay/cat-mug.jpg",
+      alt: "A purple handbuilt mug held up outdoors, with a small orange cat and a stacked blue, green, and yellow shape set into a hollow in its side.",
+      caption: "Purple mug with a little orange cat",
+      width: 768,
+      height: 1024,
+    },
+    {
+      src: "/beyond-code/clay/ghosts.jpg",
+      alt: "Two clay ghosts on a turntable: a white ghost with a pumpkin on its head, and a yellow ghost wearing a pink witch hat.",
+      caption: "Pumpkin and witch-hat ghosts",
+      width: 480,
+      height: 360,
+    },
+    {
+      src: "/beyond-code/clay/flower-pot.jpg",
+      alt: "A yellow footed pot with a large pink flower and a green leaf on the front.",
+      caption: "Flower pot",
+      width: 768,
+      height: 1024,
+    },
+    {
+      src: "/beyond-code/clay/hedgehog-mug.jpg",
+      alt: "A speckled white hedgehog mug with a brown rim and handle, little arms and feet on the front.",
+      caption: "Hedgehog mug",
+      width: 480,
+      height: 360,
+    },
+    {
+      src: "/beyond-code/clay/monster.jpg",
+      alt: "A pale blue clay monster with white horns, a toothy grin, and a cream belly patch, standing on a turntable.",
+      caption: "Friendly monster",
+      width: 768,
+      height: 1024,
+    },
+  ],
+}
+
 export const skills: { group: string; items: string[] }[] = [
   { group: "Languages", items: ["Java", "JavaScript", "Python", "SQL", "HTML/CSS", "C", "MATLAB", "R"] },
   {
