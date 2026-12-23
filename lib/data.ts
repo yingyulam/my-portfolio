@@ -485,4 +485,49 @@ export const projects: Project[] = [
       "Contrary to our assumption, cold weather showed little link to mental health.",
     ],
   },
+  {
+    slug: "once-upon-a-furniture",
+    title: "Once Upon A Furniture",
+    category: "Academic",
+    summary:
+      "A full-stack marketplace for buying and selling used furniture, with photo listings, maps, search and filters, and wish lists.",
+    period: "May – Aug 2022",
+    role: "Team of two",
+    roleNote: "Course project for CS 5610 Web Development",
+    tech: [
+      "React",
+      "React Router",
+      "React-Bootstrap",
+      "axios",
+      "Node.js",
+      "Express",
+      "MongoDB Atlas",
+      "Cloudinary",
+      "Google OAuth",
+      "Google Maps & Places",
+      "Vercel",
+      "Render",
+    ],
+    links: {
+      demo: "https://furniture-frontend-weld.vercel.app/",
+      other: [
+        { label: "Frontend code", href: "https://github.com/yingyulam/furniture_frontend" },
+        { label: "Backend code", href: "https://github.com/yingyulam/furniture_backend" },
+      ],
+    },
+    linksNote: "The live demo may take up to a minute to load on the first visit while the server wakes up.",
+    problem:
+      "Used furniture is bulky and awkward to sell, so buyers need clear photos, location, and search to find pieces nearby. As a course project, the goal was to build and deploy a complete full-stack marketplace around those needs.",
+    approach: [
+      "Built a layered Express REST API (routes, controllers, data access) with 11 endpoints, backed by MongoDB Atlas.",
+      "Added full-text search, category and condition filters, sorting, and pagination.",
+      "Uploaded photos straight from the browser to Cloudinary, keeping large files off the server.",
+      "Added Google sign-in, location autocomplete, and a map on each listing.",
+      "Built drag-and-drop wish lists and editable seller profiles.",
+      "Made data loading resilient with automatic request retries and loading states.",
+    ],
+    outcome: [
+      "Shipped a complete, deployed full-stack app, with the React frontend on Vercel and the Express backend on Render (migrated from Heroku).",
+    ],
+  },
 ]
