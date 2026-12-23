@@ -183,7 +183,7 @@ export const education: TimelineEntry[] = [
   },
 ]
 
-export type ProjectCategory = "Professional" | "Academic" | "Personal" | "Community"
+export type ProjectCategory = "Professional" | "Academic" | "Personal" | "Hackathon" | "Community"
 
 export type Project = {
   /** Used in the URL: /projects/<slug> */
@@ -528,6 +528,47 @@ export const projects: Project[] = [
     ],
     outcome: [
       "Shipped a complete, deployed full-stack app, with the React frontend on Vercel and the Express backend on Render (migrated from Heroku).",
+    ],
+  },
+  {
+    slug: "overhacked",
+    title: "Overhacked!",
+    category: "Hackathon",
+    summary:
+      "My first hackathon project: a team-built web game where players solve coding mini-games, with AI agents generating adaptive object-oriented programming questions and hints.",
+    period: "Jan 2026",
+    role: "Frontend developer, team of four",
+    roleNote: "nwHacks 2026, my first hackathon (700+ participants)",
+    tech: ["React", "Phaser.js", "Next.js", "TypeScript", "Tailwind CSS", "FastAPI", "Python", "CrewAI", "OpenAI API"],
+    links: {
+      github: "https://github.com/yingyulam/overhacked",
+      other: [{ label: "Devpost", href: "https://devpost.com/software/overhacked" }],
+    },
+    images: [
+      {
+        src: "/projects/overhacked/drag-and-drop.jpg",
+        alt: "Overhacked! drag-and-drop mini-game in a pixel-art style: the prompt asks for a Java Rectangle class, shuffled code chunks sit on the left, a Drop here area in the middle, and a mentor character offering hints on the right.",
+        caption: "The drag-and-drop mini-game I built",
+        width: 1600,
+        height: 1062,
+      },
+    ],
+    sections: [
+      {
+        title: "The game",
+        paragraphs: [
+          "Players walk around a 2D hackathon room and talk to teammates to launch coding mini-games: multiple-choice questions and drag-and-drop challenges on object-oriented programming. Each correct answer fills a progress bar, and the goal is to fill it before the two-minute timer runs out.",
+          "CrewAI agents, powered by OpenAI models, generate each question and its hints, adapting them to the player’s experience level and favourite programming language.",
+        ],
+      },
+    ],
+    approach: [
+      "Built the user registration form, which collects each player’s experience level and favourite language so the AI agents can tailor questions.",
+      "Built the drag-and-drop mini-game in React and Phaser.js, where players reorder code chunks into the correct solution.",
+      "Picked up Phaser.js during the hackathon; the game engine was new to the whole team.",
+    ],
+    learned: [
+      "Working alongside teammates on the AI side sparked my interest in agentic AI, which I went on to explore in [Travel with Tots](/projects/travel-with-tots).",
     ],
   },
 ]

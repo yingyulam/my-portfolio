@@ -195,7 +195,7 @@ export default function StyleguidePage() {
             </a>
           </div>
           <div className="mt-6 flex flex-wrap gap-2 font-label text-xs">
-            {['Professional', 'Academic', 'Personal', 'Community'].map((t) => (
+            {['Professional', 'Academic', 'Personal', 'Hackathon', 'Community'].map((t) => (
               <span key={t} className="rounded-full bg-lilac px-2.5 py-1 text-plum">
                 {t}
               </span>

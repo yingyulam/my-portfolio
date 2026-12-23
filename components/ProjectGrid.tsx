@@ -4,7 +4,7 @@ import { useState } from 'react'
 import ProjectCard from '@/components/ProjectCard'
 import type { Project, ProjectCategory } from '@/lib/data'
 
-const order: ProjectCategory[] = ['Professional', 'Academic', 'Personal', 'Community']
+const order: ProjectCategory[] = ['Professional', 'Academic', 'Personal', 'Hackathon', 'Community']
 
 export default function ProjectGrid({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<ProjectCategory | 'All'>('All')

@@ -29,13 +29,41 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
+/**
+ * Renders text with Markdown-style links: [label](/projects/foo) or [label](https://…).
+ * Internal paths open in the same tab; https links open in a new tab.
+ */
+function WithLinks({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g)
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+        if (!m) return part
+        const [, label, href] = m
+        return href.startsWith('http') ? (
+          <a key={i} href={href} target="_blank" rel="noopener noreferrer" className="link-draw text-plum">
+            {label}
+          </a>
+        ) : (
+          <Link key={i} href={href} className="link-draw text-plum">
+            {label}
+          </Link>
+        )
+      })}
+    </>
+  )
+}
+
 function Bullets({ items }: { items: string[] }) {
   return (
     <ul className="space-y-4">
       {items.map((item) => (
         <li key={item} className="flex gap-4 leading-relaxed">
           <span aria-hidden className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-dusty" />
-          <span>{item}</span>
+          <span>
+            <WithLinks text={item} />
+          </span>
         </li>
       ))}
     </ul>
