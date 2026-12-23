@@ -18,12 +18,35 @@ export const personalInfo = {
 
 // ----- About page -----
 
-// DRAFT: written from resume facts only. Rewrite in your own words.
-// Each string is one paragraph.
+// About page intro. Each string is one paragraph.
 export const aboutBio: string[] = [
-  "I started out in science. I earned a thesis-based MS in Plant Sciences at the University of Alberta, and then worked as a research associate at a biotech company.",
-  "After a career break as a full-time parent, I returned to school for an MS in Computer Science at Northeastern University. During my co-op at Kardium, I designed and built a JavaFX application that helps teams explore clinician interaction data from medical device procedures.",
-  "Today I build practical software, from data tools to AI-assisted apps, and I’m looking for junior and entry-level software developer roles in 2027.",
+  "My background spans both science and software development. I earned a thesis-based MS in Plant Sciences at the University of Alberta, and then worked as a research associate at a biotech company.",
+  "I then returned to school to pursue an MS in Computer Science at Northeastern University. During my software developer co-op at Kardium, I designed and built a JavaFX application that helps teams explore clinician interaction data from medical device procedures. Today, I’m focused on building practical software and looking for junior and entry-level software developer opportunities in 2027.",
+]
+
+// About page story sections, shown under the intro. Each string is one paragraph.
+export const aboutStory: { title: string; paragraphs: string[] }[] = [
+  {
+    title: "My journey into computer science",
+    paragraphs: [
+      "My interest in computer science started unexpectedly, during a molecular biology course that introduced me to bioinformatics. I didn’t think much of it at the time, but the curiosity resurfaced during a career break, when I began exploring computer science through online courses. I discovered how much I enjoyed solving problems, and eventually decided to make a career change into tech.",
+      "Looking back, I’m grateful for how this path unfolded. Years ago, I wouldn’t have imagined I’d be pursuing a career in software development today. I’m also grateful for my years as a full-time parent, when my family relocated several times and I had the chance to spend precious time with my little one.",
+    ],
+  },
+  {
+    title: "What I enjoy about building software",
+    paragraphs: [
+      "I enjoy the full process of turning a problem into a working solution: understanding the problem, exploring different approaches, designing a solution, writing the code, and finally seeing the finished product come to life.",
+      "What excites me most is building software that serves a purpose, solves real problems, and makes people’s lives or work a little easier.",
+    ],
+  },
+  {
+    title: "Beyond the code",
+    paragraphs: [
+      "Outside of work and school, I’m a mom of two who enjoys clay handbuilding, creative projects, and spending time outdoors with my family. I also love travelling, although trips take a little more planning with young children!",
+      "Community involvement has been part of my life since my undergraduate days. Today, I volunteer at my daughter’s school, including helping with its weekly hot lunch program. After volunteering for a month, I noticed how much time volunteers spent identifying lunch orders for absent students and coordinating the distribution of those meals. I came up with the idea of streamlining this process with software and started developing a solution. It’s been really encouraging to see how much the PAC community appreciates the idea and how helpful they think it could be.",
+    ],
+  },
 ]
 
 export const skills: { group: string; items: string[] }[] = [

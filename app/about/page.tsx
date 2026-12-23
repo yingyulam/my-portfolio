@@ -2,9 +2,10 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import Reveal from '@/components/Reveal'
 import SocialIcons from '@/components/SocialIcons'
 import StatusBadge from '@/components/StatusBadge'
-import { aboutBio, education, experience, personalInfo, research, skills, volunteer, type TimelineEntry } from '@/lib/data'
+import { aboutBio, aboutStory, education, experience, personalInfo, research, skills, volunteer, type TimelineEntry } from '@/lib/data'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -148,9 +149,27 @@ export default function AboutPage() {
 
         {/* Main column */}
         <div className="max-w-[68ch] space-y-16">
-          <div className="rise space-y-5 text-lg leading-relaxed" style={{ animationDelay: '140ms' }}>
-            {aboutBio.map((para) => (
-              <p key={para}>{para}</p>
+          {/* Intro and story: one even rhythm */}
+          <div className="rise text-lg leading-relaxed" style={{ animationDelay: '140ms' }}>
+            <div className="space-y-6">
+              {aboutBio.map((para) => (
+                <p key={para}>{para}</p>
+              ))}
+            </div>
+            {aboutStory.map((part) => (
+              <section key={part.title} className="mt-10">
+                {/* Each heading and paragraph fades in as it scrolls into view */}
+                <Reveal>
+                  <h2 className="mb-3 text-xl font-semibold">{part.title}</h2>
+                </Reveal>
+                <div className="space-y-6">
+                  {part.paragraphs.map((para) => (
+                    <Reveal key={para}>
+                      <p>{para}</p>
+                    </Reveal>
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
 
