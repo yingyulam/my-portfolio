@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import SocialIcons from '@/components/SocialIcons'
 import StatusBadge from '@/components/StatusBadge'
 import { aboutBio, education, experience, personalInfo, research, skills, volunteer, type TimelineEntry } from '@/lib/data'
 
@@ -103,8 +104,6 @@ function Timeline({ entries }: { entries: TimelineEntry[] }) {
 }
 
 export default function AboutPage() {
-  const external = { target: '_blank', rel: 'noopener noreferrer' }
-
   return (
     <div className="mx-auto max-w-6xl px-6 pt-16 md:pt-24">
       {/* Header */}
@@ -140,23 +139,9 @@ export default function AboutPage() {
             </Fact>
             <Fact label="Also goes by">{personalInfo.nickname}</Fact>
             <Fact label="Find me">
-              <ul className="space-y-1.5 text-sm">
-                <li>
-                  <a href={`mailto:${personalInfo.email}`} className="link-draw text-plum">
-                    {personalInfo.email}
-                  </a>
-                </li>
-                <li>
-                  <a href={personalInfo.github} className="link-draw text-plum" {...external}>
-                    GitHub ↗
-                  </a>
-                </li>
-                <li>
-                  <a href={personalInfo.linkedin} className="link-draw text-plum" {...external}>
-                    LinkedIn ↗
-                  </a>
-                </li>
-              </ul>
+              <div className="mt-1">
+                <SocialIcons />
+              </div>
             </Fact>
           </dl>
         </aside>

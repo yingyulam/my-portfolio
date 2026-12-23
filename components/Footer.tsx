@@ -1,13 +1,14 @@
 import Link from 'next/link'
 import { navItems } from '@/lib/site'
 import { personalInfo } from '@/lib/data'
+import { icons } from '@/components/SocialIcons'
 
 export default function Footer() {
   const links = [
-    { href: `mailto:${personalInfo.email}`, label: 'Email' },
-    { href: personalInfo.github, label: 'GitHub' },
-    { href: personalInfo.linkedin, label: 'LinkedIn' },
-    { href: '/resume.pdf', label: 'Resume' },
+    { href: `mailto:${personalInfo.email}`, label: 'Email', Icon: icons.email },
+    { href: personalInfo.github, label: 'GitHub', Icon: icons.github },
+    { href: personalInfo.linkedin, label: 'LinkedIn', Icon: icons.linkedin },
+    { href: '/resume.pdf', label: 'Resume', Icon: icons.resume },
   ]
 
   return (
@@ -34,17 +35,22 @@ export default function Footer() {
         <div>
           <p className="font-label text-xs uppercase tracking-widest text-dusty">Elsewhere</p>
           <ul className="mt-4 space-y-2 text-sm">
-            {links.map(({ href, label }) => {
+            {links.map(({ href, label, Icon }) => {
               const external = href.startsWith('http')
               return (
                 <li key={label}>
                   <a
                     href={href}
-                    className="link-draw hover:text-plum"
+                    className="group inline-flex items-center gap-2.5 hover:text-plum"
                     {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   >
-                    {label}
-                    {external && <span aria-hidden> ↗</span>}
+                    <span className="flex w-4 justify-center text-plum">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <span className="link-draw group-hover:[background-size:100%_1.5px] group-focus-visible:[background-size:100%_1.5px]">
+                      {label}
+                      {external && <span aria-hidden> ↗</span>}
+                    </span>
                   </a>
                 </li>
               )
