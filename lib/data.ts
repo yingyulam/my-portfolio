@@ -12,7 +12,7 @@ export const personalInfo = {
   degree: "MSCS",
   seeking: "Seeking junior and entry-level Software Developer opportunities in 2027.",
   intro:
-    "I'm a software developer with an interdisciplinary background in computer science and research. I enjoy building practical software, solving problems, and exploring how technology can make everyday tasks easier. Outside of coding, I enjoy creative projects, travelling with my family, and learning new things.",
+    "I'm a software developer with an interdisciplinary background in computer science and biotechnology research. I enjoy building practical software, solving problems, and exploring how technology can make everyday tasks easier. Outside of coding, I enjoy creative projects, discovering new places whenever I get the chance, and finding ways to contribute to my community.",
 }
 
 export const skills = {
@@ -53,6 +53,11 @@ export type Project = {
   sections?: { title: string; paragraphs: string[] }[]
   /** Development stages. Update each stage's status as you go: "done" | "current" | "upcoming" */
   progress?: Stage[]
+  /**
+   * Screenshots, stored in public/projects/<slug>/. The first is shown large under the title;
+   * any others appear in a Screenshots section. width/height are the image's pixel size.
+   */
+  images?: { src: string; alt: string; caption?: string; width: number; height: number }[]
   problem?: string
   approach?: string[]
   /** How it works: sources → hub → output diagram (see components/FlowDiagram.tsx) */
@@ -168,5 +173,56 @@ export const projects: Project[] = [
     summary:
       "A personal project exploring how technology can help families plan and organize travel with young children.",
     featured: true,
+    period: "Jul 2026 – Present",
+    role: "Solo developer",
+    roleNote: "Built through the BYAI-4 program",
+    tech: [
+      "Python",
+      "Flask",
+      "JavaScript",
+      "Jinja2",
+      "SQLite",
+      "PostgreSQL",
+      "Supabase",
+      "LangGraph",
+      "OpenAI / OpenRouter APIs",
+      "RAG",
+      "ONNX Runtime",
+      "Google Maps Platform",
+      "OpenStreetMap / Overpass",
+      "Tavily Search API",
+      "Leaflet",
+      "Gunicorn",
+      "Render",
+    ],
+    links: {
+      demo: "https://travel-with-tots.onrender.com/",
+      github: "https://github.com/yingyulam/travel-with-tots",
+    },
+    // Free Render apps sleep when idle, so the first visit can take a while to load.
+    linksNote: "The live demo may take up to a minute to wake up on the first visit.",
+    images: [
+      {
+        src: "/projects/travel-with-tots/home.jpg",
+        alt: "Travel with Tots home page: an illustrated airport scene of a family with a stroller behind the tagline “Stress-free itineraries for parents adventuring with children 0-5” and a Plan my day button, above three feature cards: Built around your baby, Find places nearby, and Replan on the go.",
+        caption: "Home page",
+        width: 1600,
+        height: 857,
+      },
+    ],
+    problem:
+      "Parents of young children have to plan each day around nap windows, venue opening hours, and travel time, and often need to adjust their plans on the go. General-purpose trip planners ignore all of that.",
+    approach: [
+      "Built a rule-based core planner, using an LLM to interpret free-text requests and refine plans rather than generate them.",
+      "Checked every edit against nap windows, opening hours, and travel time, with support for replanning on the go.",
+      "Designed a single ReAct agent that routes chat requests either to source-cited RAG answers or to four guided workflows, with a safeguard that strips unsupported citations.",
+      "Built a data pipeline for a venue database designed to grow, currently about 270 venues from four sources: City of Vancouver open data (including business licences), OpenStreetMap, geocoding, and Tavily web search.",
+      "Kept a human in the loop: I review both LLM-drafted venue records and parent submissions as admin before they go live.",
+      "Implemented nearby search that ranks venues within reach of each transport mode and falls back to live web search.",
+    ],
+    learned: [
+      "While building with AI tools, I found that the guided workflows and the agent’s tool calling duplicated each other, so I redesigned the system around a single workflow registry.",
+      "Not every problem needs AI: when a deterministic planner can do the job, it is the better choice.",
+    ],
   },
 ]

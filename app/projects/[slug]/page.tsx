@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import FlowDiagram from '@/components/FlowDiagram'
 import ProgressTracker from '@/components/ProgressTracker'
 import StatusBadge from '@/components/StatusBadge'
+import Screenshot from '@/components/Screenshot'
 import { projects } from '@/lib/data'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -67,6 +68,7 @@ export default async function ProjectPage({ params }: Props) {
       project.outcome ||
       project.learned,
   )
+  const [cover, ...moreImages] = project.images ?? []
   const hasLinks = Boolean(project.links?.github || project.links?.demo || project.links?.prototype)
 
   return (
@@ -88,6 +90,12 @@ export default async function ProjectPage({ params }: Props) {
           {project.summary}
         </p>
       </header>
+
+      {cover && (
+        <div className="rise mt-12" style={{ animationDelay: '200ms' }}>
+          <Screenshot {...cover} priority />
+        </div>
+      )}
 
       <div className="mt-14 grid gap-14 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
         {/* Facts: first on mobile, right-hand sidebar on large screens */}
@@ -161,8 +169,11 @@ export default async function ProjectPage({ params }: Props) {
                       </div>
                     )}
                   </div>
-                ) : (
-                  <p className="text-sm text-ink-muted">{project.linksNote}</p>
+                ) : null}
+                {project.linksNote && (
+                  <p className={`text-sm leading-relaxed text-ink-muted ${hasLinks ? 'mt-3' : ''}`}>
+                    {project.linksNote}
+                  </p>
                 )}
               </Fact>
             )}
@@ -207,6 +218,16 @@ export default async function ProjectPage({ params }: Props) {
           {project.approach && (
             <Section title="What I did">
               <Bullets items={project.approach} />
+            </Section>
+          )}
+
+          {moreImages.length > 0 && (
+            <Section title="Screenshots">
+              <div className="space-y-10">
+                {moreImages.map((img) => (
+                  <Screenshot key={img.src} {...img} sizes="(min-width: 1024px) 700px, 100vw" />
+                ))}
+              </div>
             </Section>
           )}
 
