@@ -21,7 +21,7 @@ export const personalInfo = {
 // DRAFT: written from resume facts only. Rewrite in your own words.
 // Each string is one paragraph.
 export const aboutBio: string[] = [
-  "I started out in science. I earned a thesis-based MS in Plant Sciences at the University of Alberta, publishing two peer-reviewed papers, and then worked as a research associate at Micropoint Bioscience in Santa Clara, where I co-developed a protein purification method that improved reagent production efficiency five-fold.",
+  "I started out in science. I earned a thesis-based MS in Plant Sciences at the University of Alberta, and then worked as a research associate at a biotech company.",
   "After a career break as a full-time parent, I returned to school for an MS in Computer Science at Northeastern University. During my co-op at Kardium, I designed and built a JavaFX application that helps teams explore clinician interaction data from medical device procedures.",
   "Today I build practical software, from data tools to AI-assisted apps, and I’m looking for junior and entry-level software developer roles in 2027.",
 ]
@@ -99,11 +99,10 @@ export const research: TimelineEntry[] = [
     org: "Northeastern University",
     period: "Sep 2026 – Dec 2026",
     topic: "Robust Personalization in Python Learning",
-    featured: true,
     highlights: [
-      "Studied how learner-model errors affect personalized Python learning.",
-      "Built and evaluated a KT-IDEM knowledge tracing model with a new confidence measure.",
-      "Presented a poster at the Khoury student showcase.",
+      "Cut the correlation between model confidence and model error by more than half (0.122 → 0.057) by designing a Beta-based confidence measure for the KT-IDEM knowledge tracing model.",
+      "Trained and evaluated KT-IDEM on data from 215 students across 44 Python problems, benchmarking it against a teammate’s SSKT model.",
+      "Designed the shared learner-state interface that lets both models run interchangeably in experiments and in the team’s Python learning platform.",
     ],
     link: { href: "/projects/robust-personalization-python-learning", label: "View project" },
   },
@@ -132,8 +131,7 @@ export const volunteer: TimelineEntry[] = [
     status: "In progress",
     featured: true,
     highlights: [
-      "Identified an opportunity to improve the school’s hot lunch ordering process after volunteering with the PAC for a month.",
-      "Initiated a community software project to streamline and automate hot lunch ordering.",
+      "Initiated a community software project to automate absence-related hot lunch order management for PAC volunteers.",
     ],
     link: { href: "/projects/pac-hot-lunch-helper", label: "View project" },
   },

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import StatusBadge from '@/components/StatusBadge'
 import { aboutBio, education, experience, personalInfo, research, skills, volunteer, type TimelineEntry } from '@/lib/data'
@@ -117,6 +118,19 @@ export default function AboutPage() {
       <div className="mt-14 grid gap-14 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
         {/* At a glance: first on phones, right-hand sidebar on large screens */}
         <aside className="rise lg:order-last" style={{ animationDelay: '140ms' }}>
+          <figure className="mb-8 max-w-xs lg:max-w-none">
+            <div className="overflow-hidden rounded-2xl border border-line bg-canvas">
+              <Image
+                src="/about/kardium.jpg"
+                alt="Yingyu Lin standing in front of the Kardium logo on an office wall"
+                width={1000}
+                height={1250}
+                sizes="(min-width: 1024px) 20rem, 20rem"
+                className="block h-auto w-full"
+              />
+            </div>
+            <figcaption className="mt-3 text-right font-label text-xs text-ink-muted">During my co-op at Kardium</figcaption>
+          </figure>
           <dl className="space-y-7 rounded-2xl border border-line bg-mist p-6 lg:sticky lg:top-8">
             <Fact label="Based in">{personalInfo.location}</Fact>
             <Fact label="Currently">
