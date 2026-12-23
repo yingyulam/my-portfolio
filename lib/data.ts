@@ -101,13 +101,11 @@ export const research: TimelineEntry[] = [
     topic: "Robust Personalization in Python Learning",
     featured: true,
     highlights: [
-      "Conducted research on learner modelling and knowledge tracing to support personalized Python learning, studying how learner-model errors affect personalization decisions and how the system recovers from them.",
-      "Implemented, trained, and evaluated the KT-IDEM knowledge tracing model on the ProgFeed dataset (215 students, 44 Python programming problems), and compared it with a teammate’s SSKT model trained on the same data.",
-      "Designed a Beta-based confidence representation for KT-IDEM, kept separate from mastery, with a disagreement rule that lowers confidence when observed answers contradict the model’s predictions; this cut the correlation between confidence and model error from 0.122 to 0.057 on held-out validation data.",
-      "Designed the shared learner-state interface that lets KT-IDEM and SSKT run interchangeably in experiments and in the team’s Python learning platform.",
-      "Co-developed the personalization policy that decides when learners progress.",
-      "Presented the project in a poster at the Khoury student showcase and wrote the KT-IDEM sections of the research report.",
+      "Studied how learner-model errors affect personalized Python learning.",
+      "Built and evaluated a KT-IDEM knowledge tracing model with a new confidence measure.",
+      "Presented a poster at the Khoury student showcase.",
     ],
+    link: { href: "/projects/robust-personalization-python-learning", label: "View project" },
   },
   {
     title: "Master’s Thesis Research",
@@ -184,7 +182,6 @@ export const education: TimelineEntry[] = [
     org: "University of Alberta",
     place: "Edmonton, AB",
     period: "Jun 2016",
-    highlights: ["2 peer-reviewed publications"],
   },
 ]
 
@@ -223,7 +220,15 @@ export type Project = {
    * Screenshots, stored in public/projects/<slug>/. The first is shown large under the title;
    * any others appear in a Screenshots section. width/height are the image's pixel size.
    */
-  images?: { src: string; alt: string; caption?: string; width: number; height: number }[]
+  images?: {
+    src: string
+    alt: string
+    caption?: string
+    width: number
+    height: number
+    /** "photo" shows the image without the browser-style frame */
+    kind?: "screenshot" | "photo"
+  }[]
   problem?: string
   approach?: string[]
   /** How it works: sources → hub → output diagram (see components/FlowDiagram.tsx) */
@@ -390,6 +395,40 @@ export const projects: Project[] = [
     learned: [
       "While building with AI tools, I found that the guided workflows and the agent’s tool calling duplicated each other, so I redesigned the system around a single workflow registry.",
       "Not every problem needs AI: when a deterministic planner can do the job, it is the better choice.",
+    ],
+  },
+  {
+    slug: "robust-personalization-python-learning",
+    title: "Robust Personalization in Python Learning",
+    category: "Academic",
+    summary:
+      "A team research capstone on learner modelling and knowledge tracing, studying how learner-model errors affect personalization decisions in Python learning and how the system recovers from them.",
+    period: "Sep 2026 – Dec 2026",
+    role: "Student researcher, team of four",
+    roleNote: "CS 7980 Research Capstone, Khoury College of Computer Sciences, Northeastern University",
+    tech: ["Python", "Jupyter Notebook", "Knowledge tracing (KT-IDEM)"],
+    images: [
+      {
+        src: "/projects/robust-personalization/poster.jpg",
+        alt: "Research poster titled “Robust Personalization in Python Learning: Learner-Model Error Propagation, Confidence, and Recovery”, with sections for Motivation, Objective, Prototype Overview, Methodology, Evaluation Plan, Experimental Results, Future Work, and References.",
+        caption: "Our poster at the Khoury student showcase",
+        width: 1800,
+        height: 1270,
+        kind: "photo",
+      },
+    ],
+    problem:
+      "Personalized learning systems use learner models to estimate students’ knowledge and guide learning decisions. When these estimates are wrong, especially when the model is highly confident in a wrong estimate, students may receive inappropriate learning recommendations.",
+    approach: [
+      "Implemented, trained, and evaluated the KT-IDEM knowledge tracing model on the ProgFeed dataset (215 students, 44 Python programming problems), and compared it with a teammate’s SSKT model trained on the same data.",
+      "Designed a Beta-based confidence representation for KT-IDEM, kept separate from mastery, with a disagreement rule that lowers confidence when observed answers contradict the model’s predictions.",
+      "Designed the shared learner-state interface that lets KT-IDEM and SSKT run interchangeably in experiments and in the team’s Python learning platform.",
+      "Co-developed the personalization policy that decides when learners progress.",
+      "Presented the project in a poster at the Khoury student showcase and wrote the KT-IDEM sections of the research report.",
+    ],
+    results: [
+      { value: "0.122 → 0.057", label: "Correlation between confidence and model error on held-out validation data" },
+      { value: "215 students", label: "44 Python programming problems in the ProgFeed dataset" },
     ],
   },
 ]

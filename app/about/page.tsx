@@ -120,11 +120,9 @@ export default function AboutPage() {
           <dl className="space-y-7 rounded-2xl border border-line bg-mist p-6 lg:sticky lg:top-8">
             <Fact label="Based in">{personalInfo.location}</Fact>
             <Fact label="Currently">
-              {personalInfo.degree} student, {personalInfo.school}
-              <span className="block text-sm text-ink-muted">Expected May 2027</span>
-            </Fact>
-            <Fact label="Looking for">
-              <span className="text-sm leading-relaxed">{personalInfo.seeking}</span>
+              <span className="block">{personalInfo.degree} student</span>
+              <span className="block">{personalInfo.school}</span>
+              <span className="block text-ink-muted">Expected May 2027</span>
             </Fact>
             <Fact label="Also goes by">{personalInfo.nickname}</Fact>
             <Fact label="Find me">

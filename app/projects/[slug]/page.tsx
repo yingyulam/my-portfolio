@@ -92,8 +92,9 @@ export default async function ProjectPage({ params }: Props) {
       </header>
 
       {cover && (
-        <div className="rise mt-12" style={{ animationDelay: '200ms' }}>
-          <Screenshot {...cover} priority />
+        // Photos (e.g. a poster) display narrower than full-width app screenshots
+        <div className={`rise mt-12 ${cover.kind === 'photo' ? 'max-w-3xl' : ''}`} style={{ animationDelay: '200ms' }}>
+          <Screenshot {...cover} priority sizes={cover.kind === 'photo' ? '(min-width: 800px) 768px, 100vw' : undefined} />
         </div>
       )}
 
