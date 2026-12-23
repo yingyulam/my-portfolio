@@ -134,6 +134,7 @@ export const projects: Project[] = [
     category: "Community",
     status: "In progress",
     period: "Dec 2026 – Present",
+    role: "Volunteer software developer",
     links: { prototype: "https://velvety-sawine-ec1e79.netlify.app/#en-0" },
     summary:
       "A community software project to streamline hot lunch administration for a school Parent Advisory Council (PAC).",
