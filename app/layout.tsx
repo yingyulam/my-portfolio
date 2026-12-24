@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   // Lets Next.js turn relative paths (like the preview image) into full addresses
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Yingyu Lin — Software Developer',
+    default: 'Yingyu Lin',
     template: '%s — Yingyu Lin',
   },
   description: siteDescription,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     siteName: 'Yingyu Lin',
     locale: 'en_CA',
     url: '/',
-    title: 'Yingyu Lin — Software Developer',
+    title: 'Yingyu Lin',
     description: siteDescription,
     images: [ogImage],
   },
