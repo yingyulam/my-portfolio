@@ -6,7 +6,7 @@ export const ogImage = {
   url: '/og-image.png',
   width: 1200,
   height: 630,
-  alt: "Hi, I'm Yingyu Lin",
+  alt: "Hi, I'm Yingyu Lin — Software Developer · MSCS at Northeastern",
 }
 
 /**
