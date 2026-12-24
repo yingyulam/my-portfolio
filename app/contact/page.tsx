@@ -1,11 +1,16 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/metadata'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import CopyButton from '@/components/CopyButton'
 import { icons } from '@/components/SocialIcons'
 import { personalInfo } from '@/lib/data'
 
-export const metadata: Metadata = { title: 'Contact' }
+export const metadata: Metadata = pageMetadata({
+  title: 'Contact',
+  description: 'Get in touch with Yingyu Lin by email, LinkedIn, or GitHub.',
+  path: '/contact',
+})
 
 /** One "open to" card. */
 function OpenTo({ title, children }: { title: string; children: ReactNode }) {

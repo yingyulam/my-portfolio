@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/metadata'
 import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -7,10 +8,11 @@ import SocialIcons from '@/components/SocialIcons'
 import StatusBadge from '@/components/StatusBadge'
 import { aboutBio, aboutStory, education, experience, personalInfo, research, skills, volunteer, type TimelineEntry } from '@/lib/data'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'About',
   description: `Background, education and experience of ${personalInfo.name}.`,
-}
+  path: '/about',
+})
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (

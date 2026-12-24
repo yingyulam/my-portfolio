@@ -1,3 +1,10 @@
+/** The live site's main address. Used for link previews (LinkedIn, Slack, etc.). */
+export const siteUrl = 'https://yingyulin.com'
+
+/** Shown in link previews when a page doesn't set its own description. */
+export const siteDescription =
+  'Portfolio of Yingyu Lin, a software developer and MSCS student at Northeastern University in Vancouver.'
+
 export const navItems = [
   { href: '/about', label: 'About' },
   { href: '/projects', label: 'Projects' },

@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/metadata'
 import Image from 'next/image'
 import Reveal from '@/components/Reveal'
 import { clayGallery, type Photo } from '@/lib/data'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Beyond Code',
   description: 'Creative projects and interests outside of work and school.',
-}
+  path: '/beyond-code',
+})
 
 /** Deals photos into columns row by row: photo 1 → column 1, photo 2 → column 2, and so on. */
 function Gallery({ photos, columns }: { photos: Photo[]; columns: number }) {
