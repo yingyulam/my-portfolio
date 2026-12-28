@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Analytics } from '@vercel/analytics/next'
 import { Fraunces, Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import Navigation from '@/components/Navigation'
@@ -55,6 +56,8 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        {/* Counts visits for the Vercel dashboard. Shows nothing on the page. */}
+        <Analytics />
       </body>
     </html>
   )

@@ -154,6 +154,34 @@ export const clayGallery: { title: string; intro: string; photos: Photo[] } = {
   ],
 }
 
+export const outdoorsGallery: { title: string; intro: string; photos: Photo[] } = {
+  title: "Outdoors with family",
+  intro: "Snowy days in the mountains with my family.",
+  photos: [
+    {
+      src: "/beyond-code/outdoors/grouse-mountain-evening.jpg",
+      alt: "Snow-covered evergreens at night on Grouse Mountain, with the city lights of Vancouver spread out below.",
+      caption: "Grouse Mountain at night",
+      width: 1024,
+      height: 768,
+    },
+    {
+      src: "/beyond-code/outdoors/snowshoeing.jpg",
+      alt: "A small child in a blue jacket snowshoeing along a snowy forest trail, seen from behind.",
+      caption: "Snowshoeing",
+      width: 768,
+      height: 1024,
+    },
+    {
+      src: "/beyond-code/outdoors/grouse-mountain-light.jpg",
+      alt: "A snowy clearing at dusk with pink-lit trees, a small cabin, and glowing rings of light hanging among the trees.",
+      caption: "Grouse Mountain lights",
+      width: 480,
+      height: 360,
+    },
+  ],
+}
+
 export const skills: { group: string; items: string[] }[] = [
   { group: "Languages", items: ["Java", "JavaScript", "Python", "SQL", "HTML/CSS", "C", "MATLAB", "R"] },
   {

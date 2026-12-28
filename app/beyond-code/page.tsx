@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/metadata'
 import Image from 'next/image'
 import Reveal from '@/components/Reveal'
-import { clayGallery, type Photo } from '@/lib/data'
+import { clayGallery, outdoorsGallery, type Photo } from '@/lib/data'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Beyond Code',
@@ -42,6 +42,28 @@ function Gallery({ photos, columns }: { photos: Photo[]; columns: number }) {
   )
 }
 
+/** One titled gallery section, like "Clay handbuilding". */
+function GallerySection({ gallery }: { gallery: { title: string; intro: string; photos: Photo[] } }) {
+  return (
+    <section className="mt-14 border-t border-line pt-10">
+      <h2 className="text-2xl">{gallery.title}</h2>
+      <p className="mt-3 max-w-[60ch] leading-relaxed text-ink-muted">{gallery.intro}</p>
+
+      {/*
+        Masonry gallery: each photo keeps its own shape (nothing is cropped).
+        Photos are dealt across the columns left to right, so the first ones in
+        the list form the top row. 2 columns on phones, 3 from medium screens up.
+      */}
+      <div className="mt-8 md:hidden">
+        <Gallery photos={gallery.photos} columns={2} />
+      </div>
+      <div className="mt-8 hidden md:block">
+        <Gallery photos={gallery.photos} columns={3} />
+      </div>
+    </section>
+  )
+}
+
 export default function BeyondCodePage() {
   return (
     <div className="mx-auto max-w-6xl px-6 pt-16 md:pt-24">
@@ -56,22 +78,8 @@ export default function BeyondCodePage() {
         </p>
       </header>
 
-      <section className="mt-14 border-t border-line pt-10">
-        <h2 className="text-2xl">{clayGallery.title}</h2>
-        <p className="mt-3 max-w-[60ch] leading-relaxed text-ink-muted">{clayGallery.intro}</p>
-
-        {/*
-          Masonry gallery: each photo keeps its own shape (nothing is cropped).
-          Photos are dealt across the columns left to right, so the first ones in
-          clayGallery form the top row. 2 columns on phones, 3 from medium screens up.
-        */}
-        <div className="mt-8 md:hidden">
-          <Gallery photos={clayGallery.photos} columns={2} />
-        </div>
-        <div className="mt-8 hidden md:block">
-          <Gallery photos={clayGallery.photos} columns={3} />
-        </div>
-      </section>
+      <GallerySection gallery={clayGallery} />
+      <GallerySection gallery={outdoorsGallery} />
     </div>
   )
 }
